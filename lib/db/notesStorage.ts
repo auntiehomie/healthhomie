@@ -67,11 +67,6 @@ export async function loadNotes(): Promise<Note[]> {
   return payload.notes;
 }
 
-export async function getNoteById(id: string): Promise<Note | null> {
-  const notes = await loadNotes();
-  return notes.find((n) => n.id === id) ?? null;
-}
-
 /** Immediate write - use for deliberate, infrequent actions (create/delete/link) where the
  * change should go out right away. */
 export async function upsertNote(note: Note): Promise<void> {

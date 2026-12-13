@@ -84,22 +84,6 @@ export type HealthSnapshot = {
 
 export type HealthProvider = 'apple-health' | 'oura' | 'fitbit' | 'garmin' | 'manual';
 
-export type HealthConnectionStatus = 'connected' | 'expired' | 'revoked' | 'error';
-
-export type HealthConnection = {
-  id: string;
-  provider: HealthProvider;
-  providerUserId?: string;
-  status: HealthConnectionStatus;
-  scopes?: string;
-  accessToken?: string;
-  refreshToken?: string;
-  expiresAt?: string;
-  lastSyncedAt?: string;
-  createdAt: string;
-  updatedAt: string;
-};
-
 export type HealthMetricsDaily = {
   date: string;
   provider: HealthProvider;

@@ -80,6 +80,4 @@ export async function setupMorningCheckInReminder(): Promise<void> {
   if (token || Platform.OS !== "web") await scheduleMorningCheckIn();
 }
 
-export async function getStoredPushToken(): Promise<string | null> {
-  return AsyncStorage.getItem(PUSH_TOKEN_KEY);
-}
+
