@@ -9,6 +9,8 @@ import { getToken } from "@/lib/services/authClient";
 import { ThemeProvider, useTheme } from "@/lib/theme/ThemeContext";
 import { UpdateBanner } from "@/components/UpdateBanner";
 import { setupMorningCheckInReminder } from "@/lib/services/notifications";
+import { AppState } from 'react-native';
+import { onboardingAnalytics, recordOnboarding } from '@/lib/services/onboardingAnalytics';
 import * as Sentry from "@sentry/react-native";
 
 // Initialize Sentry crash reporting with release tracking
@@ -41,6 +43,13 @@ if (process.env.EXPO_PUBLIC_SENTRY_DSN) {
 void SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
+  useEffect(() => {
+    const subscription = AppState.addEventListener('change', state => {
+      if (state === 'active') onboardingAnalytics.foreground();
+      else if (state === 'background') recordOnboarding(onboardingAnalytics.background());
+    });
+    return () => subscription.remove();
+  }, []);
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
       <SafeAreaProvider>
