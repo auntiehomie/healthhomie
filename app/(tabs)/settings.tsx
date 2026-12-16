@@ -5,6 +5,7 @@ import { PressableFeedback as Pressable } from '@/components/ui/PressableFeedbac
 import { Link, router } from 'expo-router';
 import { Copy, Share2 } from 'lucide-react-native';
 import { HealthSyncControls } from '@/components/health/HealthSyncControls';
+import { MealtimeReminderSettings } from '@/components/health/MealtimeReminderSettings';
 import { connectOura, getOuraStatus, syncOura } from '@/lib/services/ouraClient';
 import { connectFitbit, getFitbitStatus, syncFitbit } from '@/lib/services/fitbitClient';
 import { logout, deleteAccount } from '@/lib/services/authClient';
@@ -257,6 +258,7 @@ export default function SettingsScreen() {
         <Text style={styles.cardTitle}>Apple Health</Text>
         <HealthSyncControls />
       </View>
+      <MealtimeReminderSettings />
 
       <View style={styles.card}>
         <Text style={styles.cardTitle}>Oura</Text>

@@ -1,3 +1,6 @@
+import { AppState as MealtimeAppState } from 'react-native';
+import * as Notifications from 'expo-notifications';
+import { clearMealtimeReminders, refreshMealtimeReminders } from '@/lib/services/mealtimeReminders';
 import { AuthProvider } from "@/components/auth/AuthProvider";
 import { Stack, useRouter, useSegments } from "expo-router";
 import { StatusBar } from "expo-status-bar";
@@ -59,6 +62,28 @@ function AppShell() {
   const router = useRouter();
   const segments = useSegments();
   const { colors, scheme } = useTheme();
+
+  useEffect(() => {
+    if (!authChecked) return;
+    const refresh = () => {
+      void getToken().then(async token => { if (token) await refreshMealtimeReminders(); else await clearMealtimeReminders(); }).catch(() => { console.warn('Could not refresh mealtime reminders.'); });
+    };
+    refresh();
+    const subscription = MealtimeAppState.addEventListener('change', state => { if (state === 'active') refresh(); });
+    return () => subscription.remove();
+  }, [authChecked]);
+
+  useEffect(() => {
+    const openJournal = (response: Notifications.NotificationResponse | null) => {
+      if (response?.notification.request.content.data.kind === 'mealtime-reminder') {
+        router.push('/(tabs)/journal');
+        void Notifications.clearLastNotificationResponseAsync().catch(() => undefined);
+      }
+    };
+    const subscription = Notifications.addNotificationResponseReceivedListener(openJournal);
+    void Notifications.getLastNotificationResponseAsync().then(openJournal).catch(() => undefined);
+    return () => subscription.remove();
+  }, [router]);
 
   // Re-checks on every navigation, not just app boot — login.tsx and the register flow write the
   // token to storage then navigate directly (sometimes straight to a protected, non-tabs route
