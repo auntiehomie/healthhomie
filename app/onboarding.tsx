@@ -1,4 +1,5 @@
-import { useCallback, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { onboardingAnalytics, ONBOARDING_STEPS, recordOnboarding } from '@/lib/services/onboardingAnalytics';
 import {
   ScrollView,
   StyleSheet,
@@ -57,11 +58,22 @@ export default function OnboardingScreen() {
   const [index, setIndex] = useState(0);
   const isLast = index === SLIDES.length - 1;
 
+  useEffect(() => {
+    recordOnboarding(onboardingAnalytics.record('step_started', ONBOARDING_STEPS[index]));
+  }, [index]);
+
   const finish = useCallback(() => {
     router.replace('/survey?onboarding=true');
   }, []);
+  const skip = useCallback(() => {
+    for (let step = index; step < SLIDES.length; step++) {
+      recordOnboarding(onboardingAnalytics.record('step_skipped', ONBOARDING_STEPS[step]));
+    }
+    finish();
+  }, [finish, index]);
 
   const goNext = useCallback(() => {
+    recordOnboarding(onboardingAnalytics.record('step_completed', ONBOARDING_STEPS[index]));
     if (isLast) {
       finish();
       return;
@@ -71,12 +83,17 @@ export default function OnboardingScreen() {
   }, [finish, index, isLast, width]);
 
   const handleMomentumEnd = useCallback((event: NativeSyntheticEvent<NativeScrollEvent>) => {
-    setIndex(Math.round(event.nativeEvent.contentOffset.x / width));
-  }, [width]);
+    const next = Math.max(0, Math.min(SLIDES.length - 1, Math.round(event.nativeEvent.contentOffset.x / width)));
+    if (next > index) {
+      recordOnboarding(onboardingAnalytics.record('step_completed', ONBOARDING_STEPS[index]));
+      for (let step = index + 1; step < next; step++) recordOnboarding(onboardingAnalytics.record('step_skipped', ONBOARDING_STEPS[step]));
+    }
+    setIndex(next);
+  }, [index, width]);
 
   return (
     <View style={styles.wrapper}>
-      <Pressable style={[styles.skip, { top: insets.top + 16 }]} onPress={finish}>
+      <Pressable style={[styles.skip, { top: insets.top + 16 }]} onPress={skip}>
         <Text style={styles.skipText}>Skip</Text>
       </Pressable>
 

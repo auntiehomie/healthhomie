@@ -1,4 +1,5 @@
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { onboardingAnalytics, recordOnboarding } from '@/lib/services/onboardingAnalytics';
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { PressableFeedback as Pressable } from '@/components/ui/PressableFeedback';
@@ -26,6 +27,14 @@ export default function SurveyScreen() {
   const styles = useMemo(() => createStyles(colors), [colors]);
   const { onboarding } = useLocalSearchParams<{ onboarding?: string }>();
   const isOnboarding = onboarding === 'true';
+  useEffect(() => {
+    if (isOnboarding) recordOnboarding(onboardingAnalytics.record('step_started', 'survey'));
+  }, [isOnboarding]);
+  function finishOnboarding(skipped: boolean) {
+    recordOnboarding(onboardingAnalytics.record(skipped ? 'step_skipped' : 'step_completed', 'survey'));
+    recordOnboarding(onboardingAnalytics.finish(skipped ? 'skipped_optional' : 'saved'));
+    router.replace('/(tabs)');
+  }
   const [survey, setSurvey] = useState<SurveyResponse | null>(null);
   const [loaded, setLoaded] = useState(false);
 
@@ -123,7 +132,7 @@ export default function SurveyScreen() {
       setSurvey(saved);
       setWeightLocked(!!saved.weightCiphertext);
       if (isOnboarding) {
-        router.replace('/(tabs)');
+        finishOnboarding(false);
         return;
       }
       setStatus('Saved — thanks for filling this out!');
@@ -145,7 +154,7 @@ export default function SurveyScreen() {
           : "Totally optional — skip anything you'd rather not answer."}
       </Text>
       {isOnboarding && (
-        <Pressable onPress={() => router.replace('/(tabs)')}>
+        <Pressable onPress={() => finishOnboarding(true)}>
           <Text style={styles.linkText}>Skip for now</Text>
         </Pressable>
       )}
