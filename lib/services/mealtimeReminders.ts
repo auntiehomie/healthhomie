@@ -1,6 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Notifications from 'expo-notifications';
-import { Platform } from 'react-native';
+import { AppState, Platform } from 'react-native';
 import { getUserProfile, listMealEntries } from '@/lib/db/database';
 import { DEFAULT_MEAL_REMINDERS, planMealtimeReminders, validMealReminderPreferences, type MealReminderPreferences } from '@/lib/domain/journalInsightSuggestions';
 import { configureNotifications } from './notifications';
@@ -17,6 +17,9 @@ async function cancel() {
   await Promise.all(Array.from({ length: 7 }, (_, day) => ['breakfast', 'lunch', 'dinner'].map(meal => Notifications.cancelScheduledNotificationAsync(`mealtime-${meal}-${day}`))).flat());
 }
 export function clearMealtimeReminders() { return serialized(cancel); }
+export function observeMealtimeForeground(refresh: () => void) {
+  return AppState.addEventListener('change', state => { if (state === 'active') refresh(); });
+}
 
 export async function loadMealReminderPreferences(): Promise<MealReminderPreferences> {
   const { id } = await getUserProfile();

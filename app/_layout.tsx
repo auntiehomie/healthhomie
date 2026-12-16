@@ -1,6 +1,5 @@
-import { AppState as MealtimeAppState } from 'react-native';
 import * as Notifications from 'expo-notifications';
-import { clearMealtimeReminders, refreshMealtimeReminders } from '@/lib/services/mealtimeReminders';
+import { clearMealtimeReminders, refreshMealtimeReminders, observeMealtimeForeground } from '@/lib/services/mealtimeReminders';
 import { AuthProvider } from "@/components/auth/AuthProvider";
 import { Stack, useRouter, useSegments } from "expo-router";
 import { StatusBar } from "expo-status-bar";
@@ -69,7 +68,7 @@ function AppShell() {
       void getToken().then(async token => { if (token) await refreshMealtimeReminders(); else await clearMealtimeReminders(); }).catch(() => { console.warn('Could not refresh mealtime reminders.'); });
     };
     refresh();
-    const subscription = MealtimeAppState.addEventListener('change', state => { if (state === 'active') refresh(); });
+    const subscription = observeMealtimeForeground(refresh);
     return () => subscription.remove();
   }, [authChecked]);
 
