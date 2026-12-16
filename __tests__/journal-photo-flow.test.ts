@@ -17,6 +17,7 @@ jest.mock('react-native-safe-area-context', () => ({ useSafeAreaInsets: () => ({
 jest.mock('lucide-react-native', () => ({ Camera: 'Camera', ChevronLeft: 'ChevronLeft', ChevronRight: 'ChevronRight', ScanBarcode: 'ScanBarcode', Search: 'Search', Trash2: 'Trash2', X: 'X' }));
 jest.mock('../components/ui/PressableFeedback', () => ({ PressableFeedback: 'Pressable' }));
 jest.mock('../components/health/PhotoMealCapture', () => ({ PhotoMealCapture: 'PhotoMealCapture' }));
+jest.mock('../components/health/QuickMealEntry', () => ({ QuickMealEntry: 'QuickMealEntry' }));
 jest.mock('../components/health/BarcodeScanner', () => ({ BarcodeScanner: 'BarcodeScanner' }));
 jest.mock('../components/health/EditEntryModal', () => ({ EditEntryModal: 'EditEntryModal' }));
 jest.mock('../components/health/FoodRow', () => ({ FoodRow: 'FoodRow' }));
@@ -74,6 +75,23 @@ test('Add meal opens the photo capture first and manual search remains available
   expect(nodes(tree).some(node => node.type === PhotoMealCapture)).toBe(false);
   expect(nodes(tree).some(node => node.props.accessibilityLabel === 'Search foods')).toBe(true);
   expect(addMealEntry).not.toHaveBeenCalled();
+});
+
+test('quick fallbacks sit alongside photo and preserve review, date and hour', async () => {
+  button(render(), 'Previous day')();
+  button(render(), 'Voice or text quick log')();
+  let tree = render();
+  const quick = nodes(tree).find(node => node.type === ('QuickMealEntry' as unknown))!;
+  expect(quick).toBeDefined();
+  const food = { id: 'quick-food', name: 'Banana' } as FoodItem;
+  (quick.props.onFound as (food: FoodItem) => void)(food);
+  expect(addMealEntry).not.toHaveBeenCalled();
+  tree = render();
+  const review = nodes(tree).find(node => node.type === LogFoodModal)!;
+  await (review.props.onConfirm as (food: FoodItem, servings: number, hour: number) => Promise<void>)(food, 2, 12);
+  expect(addMealEntry).toHaveBeenCalledWith(expect.objectContaining({ foodItemId: 'quick-food', servings: 2, hour: 12, date: shiftDateKey(todayKey(), -1) }));
+  button(render(), 'Quick barcode scan')();
+  expect(nodes(render()).find(node => node.type === ('Modal' as unknown) && node.props.visible === true)).toBeDefined();
 });
 
 test('photo estimates use the existing portion confirmation before saving', async () => {

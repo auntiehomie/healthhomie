@@ -5,6 +5,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { PressableFeedback as Pressable } from '@/components/ui/PressableFeedback';
 import { BarcodeScanner } from '@/components/health/BarcodeScanner';
 import { PhotoMealCapture } from '@/components/health/PhotoMealCapture';
+import { QuickMealEntry } from '@/components/health/QuickMealEntry';
 import { EditEntryModal } from '@/components/health/EditEntryModal';
 import { FoodRow } from '@/components/health/FoodRow';
 import { FoodRowSkeleton } from '@/components/ui/Skeleton';
@@ -57,6 +58,7 @@ export default function JournalScreen() {
   const [aiNote, setAiNote] = useState<string | null>(null);
   const [scannerOpen, setScannerOpen] = useState(false);
   const [photoOpen, setPhotoOpen] = useState(false);
+  const [quickOpen, setQuickOpen] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
   const [historyEntries, setHistoryEntries] = useState<MealEntry[]>([]);
   const [calendarDays, setCalendarDays] = useState<DayCompliance[]>([]);
@@ -386,6 +388,10 @@ ${message}`)) void removeEntry(entry);
         <Text style={styles.addMealText}>Add meal · take a photo</Text>
       </Pressable>
 
+      <View style={styles.searchRow}>
+        <Pressable accessibilityLabel="Quick barcode scan" style={styles.searchButton} onPress={() => setScannerOpen(true)}><Text style={styles.addMealText}>Barcode</Text></Pressable>
+        <Pressable accessibilityLabel="Voice or text quick log" style={styles.searchButton} onPress={() => setQuickOpen(true)}><Text style={styles.addMealText}>Voice / text</Text></Pressable>
+      </View>
       <HourPicker selectedHour={selectedHour} onSelectHour={setSelectedHour} />
 
       <MealBuilder date={selectedDate} hour={selectedHour} savedFoods={foods} onSaved={async () => { await Promise.all([load(), loadHistory()]); }} />
@@ -539,6 +545,14 @@ ${message}`)) void removeEntry(entry);
         onSave={saveEntryEdit}
       />
 
+      {quickOpen && <Modal visible animationType="slide" onRequestClose={() => setQuickOpen(false)}>
+        <ScrollView contentContainerStyle={[styles.container, { paddingTop: insets.top + 20 }]}>
+          <Text style={styles.scannerTitle}>Quick meal · voice or text</Text>
+          <Pressable accessibilityLabel="Close quick log" onPress={() => setQuickOpen(false)}><Text style={styles.seeMoreButtonText}>Back to photo / journal</Text></Pressable>
+          <QuickMealEntry savedFoods={foods} onFound={food => { setQuickOpen(false); setActiveFood(food); }} />
+        </ScrollView>
+      </Modal>}
+
       {photoOpen && <Modal visible={!activeFood} animationType="slide" onRequestClose={() => setPhotoOpen(false)}>
         <ScrollView style={styles.fill} contentContainerStyle={[styles.container, { paddingTop: insets.top + 20 }]}>
           <View style={styles.scannerHeader}>
@@ -550,6 +564,8 @@ ${message}`)) void removeEntry(entry);
           <Pressable accessibilityRole="button" accessibilityLabel="Enter meal manually" onPress={() => setPhotoOpen(false)}>
             <Text style={styles.seeMoreButtonText}>Enter manually instead · search foods below</Text>
           </Pressable>
+          <Pressable accessibilityLabel="Use voice or text instead of photo" onPress={() => { setPhotoOpen(false); setQuickOpen(true); }}><Text style={styles.seeMoreButtonText}>Voice / text · no camera needed</Text></Pressable>
+          <Pressable accessibilityLabel="Use barcode instead of photo" onPress={() => { setPhotoOpen(false); setScannerOpen(true); }}><Text style={styles.seeMoreButtonText}>Quick barcode scan</Text></Pressable>
           <PhotoMealCapture autoOpen onFound={setActiveFood} />
         </ScrollView>
       </Modal>}
