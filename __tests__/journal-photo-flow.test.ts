@@ -23,6 +23,7 @@ jest.mock('../components/health/FoodRow', () => ({ FoodRow: 'FoodRow' }));
 jest.mock('../components/ui/Skeleton', () => ({ FoodRowSkeleton: 'FoodRowSkeleton' }));
 jest.mock('../components/health/CalendarStrip', () => ({ CalendarStrip: 'CalendarStrip' }));
 jest.mock('../components/health/HourPicker', () => ({ HourPicker: 'HourPicker' }));
+jest.mock('../components/health/MealtimeNudge', () => ({ MealtimeNudge: 'MealtimeNudge' }));
 jest.mock('../components/health/LogFoodModal', () => ({ LogFoodModal: 'LogFoodModal' }));
 jest.mock('../lib/db/database', () => ({
   createId: () => 'entry-id', addMealEntry: jest.fn(async () => {}),

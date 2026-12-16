@@ -32,16 +32,23 @@ export async function listMealEntries(date?: string): Promise<MealEntry[]> {
   return payload.entries;
 }
 
+function refreshMealRemindersAfterChange(): void {
+  void import('@/lib/services/mealtimeReminders').then(module => module.refreshMealtimeReminders()).catch(() => { console.warn('Could not refresh mealtime reminders. Open Settings to retry.'); });
+}
+
 export async function addMealEntry(entry: MealEntry): Promise<void> {
   await apiFetch('/api/data/meal-entries', { method: 'POST', body: JSON.stringify(entry) });
+  refreshMealRemindersAfterChange();
 }
 
 export async function deleteMealEntry(entryId: string): Promise<void> {
   await apiFetch(`/api/data/meal-entries?id=${encodeURIComponent(entryId)}`, { method: 'DELETE' });
+  refreshMealRemindersAfterChange();
 }
 
 export async function updateMealEntry(entry: Pick<MealEntry, 'id' | 'servings' | 'hour' | 'mealType'>): Promise<void> {
   await apiFetch('/api/data/meal-entries', { method: 'PUT', body: JSON.stringify(entry) });
+  refreshMealRemindersAfterChange();
 }
 
 export async function getUserProfile(): Promise<UserProfile> {

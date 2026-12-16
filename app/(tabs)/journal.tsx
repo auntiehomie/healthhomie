@@ -12,6 +12,7 @@ import { CalendarStrip, type DayCompliance } from '@/components/health/CalendarS
 import { HourPicker } from '@/components/health/HourPicker';
 import { LogFoodModal } from '@/components/health/LogFoodModal';
 import { MealBuilder } from '@/components/health/MealBuilder';
+import { MealtimeNudge } from '@/components/health/MealtimeNudge';
 import { addMealEntry, createId, deleteMealEntry, listFoodItems, listMealEntries, updateMealEntry, upsertFoodItem, listExercises, getWeightHistory } from '@/lib/db/database';
 import { foodDisplayName } from '@/lib/domain/food';
 import { deriveMealType, formatHour } from '@/lib/domain/mealType';
@@ -381,6 +382,7 @@ ${message}`)) void removeEntry(entry);
         <Text style={styles.summaryText}>{Math.round(summary.proteinG)}g protein · {Math.round(summary.carbsG)}g carbs · {Math.round(summary.fatG)}g fat</Text>
       </View>
 
+      {isToday && <MealtimeNudge entries={[...historyEntries.filter(entry => entry.date !== selectedDate), ...entries]} />}
       <Pressable accessibilityRole="button" accessibilityLabel="Add meal" style={styles.addMealButton} onPress={() => setPhotoOpen(true)}>
         <Camera color={colors.onPrimary} size={24} />
         <Text style={styles.addMealText}>Add meal · take a photo</Text>

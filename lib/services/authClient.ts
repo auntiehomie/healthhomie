@@ -27,6 +27,7 @@ export async function setToken(token: string): Promise<void> {
 }
 
 export async function clearToken(): Promise<void> {
+  await import('./mealtimeReminders').then(module => module.clearMealtimeReminders()).catch(() => { console.warn('Could not cancel mealtime reminders; check notification settings.'); });
   if (Platform.OS === "web") {
     window.localStorage.removeItem(TOKEN_KEY);
     return;
