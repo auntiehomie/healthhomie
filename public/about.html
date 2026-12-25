@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Howdy Morning: food journal and energy planner for Oura and Fitbit</title>
+    <meta name="description" content="Howdy Morning puts your food journal, sleep and readiness from Oura or Fitbit, and your plan for the day in one place. See what you ate, how you slept and what to do next." />
+    <link rel="canonical" href="https://howdymornin.io/about" />
+    <link rel="icon" href="/pwa-icon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Howdy Morning" />
+    <meta property="og:url" content="https://howdymornin.io/about" />
+    <meta property="og:title" content="Howdy Morning: plan your day around your energy" />
+    <meta property="og:description" content="Food journal, sleep and readiness, and a plan for the day in one place." />
+    <meta property="og:image" content="https://howdymornin.io/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <style>
+      :root { --bg: #f6f5f2; --surface: #fff; --border: #e4e1da; --text: #2b2a27; --muted: #6f6b63; --accent: #44516c; --on-accent: #fff; }
+      @media (prefers-color-scheme: dark) {
+        :root { --bg: #161615; --surface: #1f1f1d; --border: #33322f; --text: #ebe9e4; --muted: #a8a49b; --accent: #c4cde0; --on-accent: #161615; }
+      }
+      * { box-sizing: border-box; margin: 0; }
+      body { background: var(--bg); color: var(--text); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+      a { color: var(--accent); }
+      a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+      .wrap { max-width: 900px; margin: 0 auto; padding: 0 20px; }
+      header .wrap { display: flex; align-items: center; justify-content: space-between; padding-top: 16px; padding-bottom: 16px; }
+      header strong { font-size: 18px; }
+      header a { display: inline-block; padding: 10px 0; }
+      .hero { padding: 48px 0 56px; }
+      h1 { font-size: clamp(34px, 7vw, 54px); line-height: 1.1; letter-spacing: -0.02em; font-weight: 650; max-width: 14em; text-wrap: balance; }
+      .lead { color: var(--muted); font-size: 20px; margin: 18px 0 28px; max-width: 34em; }
+      .button { display: inline-block; background: var(--accent); color: var(--on-accent); border-radius: 14px; padding: 14px 24px; font-weight: 600; text-decoration: none; }
+      section { padding: 40px 0; border-top: 1px solid var(--border); }
+      h2 { font-size: 26px; line-height: 1.25; font-weight: 650; margin-bottom: 20px; }
+      h3 { font-size: 18px; font-weight: 650; margin-bottom: 4px; }
+      .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); list-style: none; padding: 0; }
+      .grid li { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px; }
+      .grid p, dd, .note { color: var(--muted); }
+      dt { font-weight: 650; }
+      dd { margin: 4px 0 20px; }
+      footer { border-top: 1px solid var(--border); padding: 28px 0 48px; color: var(--muted); font-size: 15px; }
+      footer a { display: inline-block; padding: 8px 16px 8px 0; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap"><strong>Howdy Morning ☀️</strong><a href="/login">Sign in</a></div>
+    </header>
+    <main class="wrap">
+      <div class="hero">
+        <h1>Plan your day around how you slept and what you ate.</h1>
+        <p class="lead">Howdy Morning keeps your food journal, your sleep and readiness scores, and your plan for the day in one place, so you don't have to piece them together from three apps.</p>
+        <a class="button" href="/register">Create your account</a>
+      </div>
+
+      <section aria-labelledby="day">
+        <h2 id="day">One loop, every day</h2>
+        <ul class="grid">
+          <li><h3>Check in</h3><p>Start with your mood, your top priorities and your morning routine.</p></li>
+          <li><h3>Plan by energy</h3><p>Connect Oura to see your readiness and match harder work to better hours.</p></li>
+          <li><h3>Log food quickly</h3><p>Search foods, scan a barcode or use a photo, and watch calories and macros add up.</p></li>
+          <li><h3>See the pattern</h3><p>Look back at trends, and keep linked notes on what works for you.</p></li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="different">
+        <h2 id="different">What makes it different</h2>
+        <p>Food trackers count what you ate. Sleep apps score how you rested. Planners don't know about either. Howdy Morning puts the three side by side, so a rough night can change the plan and not only the score.</p>
+      </section>
+
+      <section aria-labelledby="questions">
+        <h2 id="questions">Questions</h2>
+        <dl>
+          <dt>Do I need an Oura ring or a Fitbit?</dt>
+          <dd>No. The food journal, goals, notes and morning check-in work without one. You choose whether to connect a device in Settings.</dd>
+          <dt>What does it run on?</dt>
+          <dd>Your browser, on a phone or a computer. You can add it to your home screen like an app.</dd>
+          <dt>What happens to my health data?</dt>
+          <dd>Connecting a health service is always your choice. The <a href="/legal/privacy">privacy policy</a> explains what is stored and how to delete it.</dd>
+          <dt>Is it medical advice?</dt>
+          <dd>No. Howdy Morning helps you keep track and plan. It does not diagnose or treat anything.</dd>
+        </dl>
+        <a class="button" href="/register">Create your account</a>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap"><a href="/login">Sign in</a><a href="/support">Support</a><a href="/legal/privacy">Privacy</a><a href="/legal/terms">Terms</a></div>
+    </footer>
+  </body>
+</html>

@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { ScrollView, StyleSheet, Text, TextInput } from "react-native";
 import { router } from "expo-router";
+import { ProductIntro } from "@/components/auth/ProductIntro";
 import { PressableFeedback as Pressable } from "@/components/ui/PressableFeedback";
 import { login, register } from "@/lib/services/authClient";
 import { useTheme } from "@/lib/theme/ThemeContext";
@@ -47,6 +48,7 @@ export default function LoginScreen({
           ? "Log in to sync your data."
           : "Create your account."}
       </Text>
+      <ProductIntro />
 
       <TextInput
         placeholder="Email"
