@@ -137,6 +137,7 @@ function AppShell() {
           "forgot-password",
           "reset-password",
           "support",
+          "legal",
         ];
         const inPublicRoute = publicRoutes.includes(segments[0] as string);
         if (!isAuthed && !inPublicRoute) router.replace("/login");
