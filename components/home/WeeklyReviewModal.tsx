@@ -307,7 +307,7 @@ const createStyles = (colors: ThemeColors) =>
     metricValue: { fontSize: 17, fontWeight: '600', color: colors.text },
     metricLabel: { fontSize: 11, color: colors.textMuted, textAlign: 'center' },
     weightRow: { flexDirection: 'row', gap: spacing.md, alignItems: 'center' },
-    weightInput: { flex: 1, backgroundColor: colors.background, borderRadius: radius.md, paddingHorizontal: spacing.lg, paddingVertical: spacing.md, fontSize: 16, color: colors.text, borderWidth: 1, borderColor: colors.border },
+    weightInput: { flex: 1, minWidth: 0, backgroundColor: colors.background, borderRadius: radius.md, paddingHorizontal: spacing.lg, paddingVertical: spacing.md, fontSize: 16, color: colors.text, borderWidth: 1, borderColor: colors.border },
     unitToggleRow: { flexDirection: 'row', backgroundColor: colors.background, borderRadius: radius.md, borderWidth: 1, borderColor: colors.border, overflow: 'hidden' },
     unitToggleBtn: { paddingHorizontal: spacing.md, paddingVertical: spacing.md },
     unitToggleBtnActive: { backgroundColor: colors.accentSoft },

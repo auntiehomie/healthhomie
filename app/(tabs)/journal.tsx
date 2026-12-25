@@ -392,8 +392,8 @@ ${message}`)) void removeEntry(entry);
       </Pressable>
 
       <View style={styles.searchRow}>
-        <Pressable accessibilityLabel="Quick barcode scan" style={styles.searchButton} onPress={() => setScannerOpen(true)}><Text style={styles.addMealText}>Barcode</Text></Pressable>
-        <Pressable accessibilityLabel="Voice or text quick log" style={styles.searchButton} onPress={() => setQuickOpen(true)}><Text style={styles.addMealText}>Voice / text</Text></Pressable>
+        <Pressable accessibilityLabel="Quick barcode scan" style={styles.quickLogButton} onPress={() => setScannerOpen(true)}><Text style={styles.quickLogText}>Barcode</Text></Pressable>
+        <Pressable accessibilityLabel="Voice or text quick log" style={styles.quickLogButton} onPress={() => setQuickOpen(true)}><Text style={styles.quickLogText}>Voice / text</Text></Pressable>
       </View>
       <HourPicker selectedHour={selectedHour} onSelectHour={setSelectedHour} />
 
@@ -608,6 +608,8 @@ const createStyles = (colors: ThemeColors) =>
     subtitle: { ...typography.bodyMedium, color: colors.textMuted },
     addMealButton: { backgroundColor: colors.primary, borderRadius: radius.lg, padding: spacing.lg, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: spacing.md },
     addMealText: { color: colors.onPrimary, fontWeight: '600', fontSize: 18 },
+    quickLogButton: { flex: 1, backgroundColor: colors.accentSoft, borderRadius: radius.lg, paddingVertical: spacing.md, paddingHorizontal: spacing.md, alignItems: 'center', justifyContent: 'center' },
+    quickLogText: { color: colors.accentText, fontWeight: '600', fontSize: 15 },
     viewToggleRow: { flexDirection: 'row', gap: spacing.sm, backgroundColor: colors.chipBackground, borderRadius: radius.md, padding: spacing.xs },
     viewToggle: { flex: 1, borderRadius: radius.sm, paddingVertical: spacing.sm, alignItems: 'center' },
     viewToggleActive: { backgroundColor: colors.accentSoft },

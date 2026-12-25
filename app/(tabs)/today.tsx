@@ -330,6 +330,7 @@ const createStyles = (colors: ThemeColors) =>
     weightInputRow: { flexDirection: 'row', gap: spacing.sm, alignItems: 'center' },
     weightInput: {
       flex: 1,
+      minWidth: 0,
       backgroundColor: colors.surfaceAlt,
       borderRadius: radius.md,
       padding: spacing.md,
