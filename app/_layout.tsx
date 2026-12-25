@@ -1,5 +1,9 @@
-import * as Notifications from 'expo-notifications';
-import { clearMealtimeReminders, refreshMealtimeReminders, observeMealtimeForeground } from '@/lib/services/mealtimeReminders';
+import * as Notifications from "expo-notifications";
+import {
+  clearMealtimeReminders,
+  refreshMealtimeReminders,
+  observeMealtimeForeground,
+} from "@/lib/services/mealtimeReminders";
 import { AuthProvider } from "@/components/auth/AuthProvider";
 import { Stack, useRouter, useSegments } from "expo-router";
 import { StatusBar } from "expo-status-bar";
@@ -11,8 +15,11 @@ import { getToken } from "@/lib/services/authClient";
 import { ThemeProvider, useTheme } from "@/lib/theme/ThemeContext";
 import { UpdateBanner } from "@/components/UpdateBanner";
 import { setupMorningCheckInReminder } from "@/lib/services/notifications";
-import { AppState } from 'react-native';
-import { onboardingAnalytics, recordOnboarding } from '@/lib/services/onboardingAnalytics';
+import { AppState } from "react-native";
+import {
+  onboardingAnalytics,
+  recordOnboarding,
+} from "@/lib/services/onboardingAnalytics";
 import * as Sentry from "@sentry/react-native";
 
 // Initialize Sentry crash reporting with release tracking
@@ -46,9 +53,10 @@ void SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
   useEffect(() => {
-    const subscription = AppState.addEventListener('change', state => {
-      if (state === 'active') onboardingAnalytics.foreground();
-      else if (state === 'background') recordOnboarding(onboardingAnalytics.background());
+    const subscription = AppState.addEventListener("change", (state) => {
+      if (state === "active") onboardingAnalytics.foreground();
+      else if (state === "background")
+        recordOnboarding(onboardingAnalytics.background());
     });
     return () => subscription.remove();
   }, []);
@@ -74,7 +82,14 @@ function AppShell() {
   useEffect(() => {
     if (!authChecked) return;
     const refresh = () => {
-      void getToken().then(async token => { if (token) await refreshMealtimeReminders(); else await clearMealtimeReminders(); }).catch(() => { console.warn('Could not refresh mealtime reminders.'); });
+      void getToken()
+        .then(async (token) => {
+          if (token) await refreshMealtimeReminders();
+          else await clearMealtimeReminders();
+        })
+        .catch(() => {
+          console.warn("Could not refresh mealtime reminders.");
+        });
     };
     refresh();
     const subscription = observeMealtimeForeground(refresh);
@@ -82,14 +97,24 @@ function AppShell() {
   }, [authChecked]);
 
   useEffect(() => {
-    const openJournal = (response: Notifications.NotificationResponse | null) => {
-      if (response?.notification.request.content.data.kind === 'mealtime-reminder') {
-        router.push('/(tabs)/journal');
-        void Notifications.clearLastNotificationResponseAsync().catch(() => undefined);
+    const openJournal = (
+      response: Notifications.NotificationResponse | null,
+    ) => {
+      if (
+        response?.notification.request.content.data?.kind ===
+        "mealtime-reminder"
+      ) {
+        router.push("/(tabs)/journal");
+        void Notifications.clearLastNotificationResponseAsync().catch(
+          () => undefined,
+        );
       }
     };
-    const subscription = Notifications.addNotificationResponseReceivedListener(openJournal);
-    void Notifications.getLastNotificationResponseAsync().then(openJournal).catch(() => undefined);
+    const subscription =
+      Notifications.addNotificationResponseReceivedListener(openJournal);
+    void Notifications.getLastNotificationResponseAsync()
+      .then(openJournal)
+      .catch(() => undefined);
     return () => subscription.remove();
   }, [router]);
 
