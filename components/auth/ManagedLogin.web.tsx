@@ -1,6 +1,7 @@
 import { SignIn, SignUp, useAuth } from "@clerk/react";
 import { useEffect, useState } from "react";
 import { router } from "expo-router";
+import { ProductIntro } from "@/components/auth/ProductIntro";
 import { Linking, ScrollView, Text } from "react-native";
 import { getToken } from "@/lib/services/authClient";
 import { useTheme } from "@/lib/theme/ThemeContext";
@@ -50,6 +51,7 @@ export default function ManagedLogin({
         Use email or a connected social account. Already have saved data? Use
         the same verified email to keep it.
       </Text>
+      {!isSignedIn && <ProductIntro />}
       {isSignedIn ? (
         <>
           <Text style={{ color: colors.text }}>
