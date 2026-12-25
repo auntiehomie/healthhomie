@@ -45,8 +45,7 @@
         "monochromeImage": "./assets/images/android-icon-monochrome.png",
         "backgroundColor": "#2563eb"
       },
-      "package": "io.howdymorning.app",
-      "edgeToEdgeEnabled": true
+      "package": "io.howdymorning.app"
     },
     "web": {
       "bundler": "metro",
@@ -54,7 +53,12 @@
       "favicon": "./assets/images/favicon.png"
     },
     "plugins": [
-      "expo-router",
+      [
+        "expo-router",
+        {
+          "asyncRoutes": { "web": false }
+        }
+      ],
       "expo-font",
       "expo-web-browser",
       "expo-secure-store",

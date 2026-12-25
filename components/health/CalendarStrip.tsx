@@ -1,13 +1,20 @@
-import { useCallback, useMemo, useRef, useState } from 'react';
-import { ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
-import { PressableFeedback as Pressable } from '@/components/ui/PressableFeedback';
-import { useTheme } from '@/lib/theme/ThemeContext';
-import type { ThemeColors } from '@/lib/theme/tokens';
-import { typography } from '@/lib/theme/typography';
-import { todayKey } from '@/lib/domain/nutrition';
+import { useCallback, useMemo, useRef, useState } from "react";
+import {
+  ScrollView,
+  type ScrollViewInstance,
+  StyleSheet,
+  Text,
+  View,
+  useWindowDimensions,
+} from "react-native";
+import { PressableFeedback as Pressable } from "@/components/ui/PressableFeedback";
+import { useTheme } from "@/lib/theme/ThemeContext";
+import type { ThemeColors } from "@/lib/theme/tokens";
+import { typography } from "@/lib/theme/typography";
+import { todayKey } from "@/lib/domain/nutrition";
 
 import { radius, spacing } from '@/lib/theme/tokens';
-export type DayIndicatorType = 'food' | 'exercise' | 'mood' | 'weight';
+export type DayIndicatorType = "food" | "exercise" | "mood" | "weight";
 
 export type DayCompliance = {
   date: string;
@@ -25,7 +32,7 @@ export function CalendarStrip({
 }) {
   const { colors } = useTheme();
   const styles = useMemo(() => createStyles(colors), [colors]);
-  const scrollRef = useRef<ScrollView>(null);
+  const scrollRef = useRef<ScrollViewInstance>(null);
   const [mounted, setMounted] = useState(false);
 
   // Scroll to today on mount
@@ -36,19 +43,29 @@ export function CalendarStrip({
     setTimeout(() => {
       const todayIndex = days.findIndex((d) => d.date === currentDate);
       if (todayIndex > 0 && scrollRef.current) {
-        scrollRef.current.scrollTo({ x: todayIndex * 56 - 40, animated: false });
+        scrollRef.current.scrollTo({
+          x: todayIndex * 56 - 40,
+          animated: false,
+        });
       }
     }, 100);
   }, [days, currentDate, mounted]);
 
   const today = currentDate;
 
-  const indicatorColor = (type: DayIndicatorType, _colors: ThemeColors): string => {
+  const indicatorColor = (
+    type: DayIndicatorType,
+    _colors: ThemeColors,
+  ): string => {
     switch (type) {
-      case 'food': return colors.chart.readiness;
-      case 'exercise': return colors.chart.protein;
-      case 'mood': return colors.chart.mood;
-      case 'weight': return colors.chart.weight;
+      case "food":
+        return colors.chart.readiness;
+      case "exercise":
+        return colors.chart.protein;
+      case "mood":
+        return colors.chart.mood;
+      case "weight":
+        return colors.chart.weight;
     }
   };
 
@@ -60,13 +77,18 @@ export function CalendarStrip({
         ref={scrollRef}
         horizontal
         showsHorizontalScrollIndicator={false}
-        contentContainerStyle={[styles.scroll, { paddingHorizontal: screenWidth * 0.05 }]}
+        contentContainerStyle={[
+          styles.scroll,
+          { paddingHorizontal: screenWidth * 0.05 },
+        ]}
       >
         {days.map((day) => {
           const isToday = day.date === today;
           const dateObj = new Date(`${day.date}T00:00:00`);
           const dayNum = dateObj.getDate();
-          const dayName = dateObj.toLocaleDateString(undefined, { weekday: 'short' }).slice(0, 1);
+          const dayName = dateObj
+            .toLocaleDateString(undefined, { weekday: "short" })
+            .slice(0, 1);
 
           return (
             <Pressable
@@ -74,8 +96,12 @@ export function CalendarStrip({
               style={[styles.dayCell, isToday && styles.dayCellToday]}
               onPress={() => onDayPress(day.date)}
             >
-              <Text style={[styles.dayName, isToday && styles.dayNameToday]}>{dayName}</Text>
-              <Text style={[styles.dayNum, isToday && styles.dayNumToday]}>{dayNum}</Text>
+              <Text style={[styles.dayName, isToday && styles.dayNameToday]}>
+                {dayName}
+              </Text>
+              <Text style={[styles.dayNum, isToday && styles.dayNumToday]}>
+                {dayNum}
+              </Text>
               <View style={styles.indicatorRow}>
                 {day.indicators.length > 0 ? (
                   day.indicators.map((type, i) => (
@@ -83,7 +109,10 @@ export function CalendarStrip({
                       key={type}
                       style={[
                         styles.indicator,
-                        { backgroundColor: indicatorColor(type, colors), marginLeft: i > 0 ? 2 : 0 },
+                        {
+                          backgroundColor: indicatorColor(type, colors),
+                          marginLeft: i > 0 ? 2 : 0,
+                        },
                       ]}
                     />
                   ))
@@ -109,13 +138,13 @@ const createStyles = (colors: ThemeColors) =>
     },
     scroll: {
       gap: spacing.xs,
-      alignItems: 'center',
+      alignItems: "center",
     },
     dayCell: {
       width: 52,
       paddingVertical: spacing.sm,
       borderRadius: radius.lg,
-      alignItems: 'center',
+      alignItems: "center",
       gap: spacing.xxs,
     },
     dayCellToday: {
@@ -125,7 +154,7 @@ const createStyles = (colors: ThemeColors) =>
       fontSize: 10,
       fontWeight: '600',
       color: colors.textMuted,
-      textTransform: 'uppercase',
+      textTransform: "uppercase",
     },
     dayNameToday: {
       color: colors.accentText,
@@ -138,8 +167,8 @@ const createStyles = (colors: ThemeColors) =>
       color: colors.accentText,
     },
     indicatorRow: {
-      flexDirection: 'row',
-      justifyContent: 'center',
+      flexDirection: "row",
+      justifyContent: "center",
       height: 8,
       gap: spacing.xxs,
       marginTop: spacing.xxs,
