@@ -18,6 +18,7 @@ import type { ThemeColors } from '@/lib/theme/tokens';
 import { typography } from '@/lib/theme/typography';
 import type { FoodItem } from '@/types/healthhomie';
 
+import { spacing } from '@/lib/theme/tokens';
 export default function RestaurantResultsScreen() {
   const { colors } = useTheme();
   const styles = createStyles(colors);
@@ -125,13 +126,13 @@ export default function RestaurantResultsScreen() {
 const createStyles = (colors: ThemeColors) =>
   StyleSheet.create({
     fill: { flex: 1 },
-    container: { padding: 20, gap: 14, backgroundColor: colors.background },
+    container: { padding: spacing.xl, gap: spacing.lg, backgroundColor: colors.background },
     title: { ...typography.display2, color: colors.text },
     subtitle: { ...typography.bodyMedium, color: colors.textMuted },
-    loadingIndicator: { marginTop: 20 },
+    loadingIndicator: { marginTop: spacing.xl },
     error: { color: colors.danger, fontWeight: '600' },
     empty: { color: colors.textMuted, fontStyle: 'italic' },
-    aiMatchLink: { alignItems: 'center', paddingVertical: 6 },
+    aiMatchLink: { alignItems: 'center', paddingVertical: spacing.sm },
     aiMatchLinkText: { color: colors.textMuted, fontWeight: '600', fontSize: 13 },
     aiNote: { color: colors.textMuted, fontSize: 13, fontStyle: 'italic', textAlign: 'center' },
   });

@@ -22,6 +22,7 @@ import { cardShadow } from '@/lib/theme/shadow';
 import { Trash2 } from 'lucide-react-native';
 import type { ExerciseEntry, ExerciseType } from '@/types/healthhomie';
 
+import { radius, spacing } from '@/lib/theme/tokens';
 export default function ExerciseScreen() {
   const { colors } = useTheme();
   const styles = useMemo(() => createStyles(colors), [colors]);
@@ -191,14 +192,14 @@ export default function ExerciseScreen() {
               key={type}
               style={[
                 styles.chip,
-                selectedType === type && { backgroundColor: exerciseChipColor(type) },
+                selectedType === type && { backgroundColor: colors.accentSoft },
               ]}
               onPress={() => setSelectedType(type)}
             >
               <Text
                 style={[
                   styles.chipText,
-                  selectedType === type && { color: '#fff' },
+                  selectedType === type && { color: colors.accentText },
                 ]}
               >
                 {EXERCISE_TYPE_LABELS[type]}
@@ -335,58 +336,58 @@ export default function ExerciseScreen() {
 const createStyles = (colors: ThemeColors) =>
   StyleSheet.create({
     fill: { flex: 1 },
-    container: { padding: 20, gap: 16, backgroundColor: colors.background },
+    container: { padding: spacing.xl, gap: spacing.lg, backgroundColor: colors.background },
     title: { ...typography.display1, color: colors.text },
     subtitle: { ...typography.bodyMedium, color: colors.textMuted },
     summaryCard: {
-      backgroundColor: colors.primary,
-      borderRadius: 24,
-      padding: 18,
-      gap: 12,
+      backgroundColor: colors.accentSoft,
+      borderRadius: radius.xl,
+      padding: spacing.lg,
+      gap: spacing.md,
     },
-    sectionTitle: { fontSize: 18, fontWeight: '800', color: colors.text },
-    summaryGrid: { flexDirection: 'row', gap: 12 },
-    summaryMetric: { flex: 1, alignItems: 'center', gap: 2 },
+    sectionTitle: { fontSize: 18, fontWeight: '600', color: colors.text },
+    summaryGrid: { flexDirection: 'row', gap: spacing.md },
+    summaryMetric: { flex: 1, alignItems: 'center', gap: spacing.xxs },
     summaryValue: {
       fontSize: 28,
-      fontWeight: '900',
-      color: colors.onPrimary,
+      fontWeight: '600',
+      color: colors.accentText,
     },
     summaryUnit: {
       fontSize: 12,
       fontWeight: '600',
-      color: colors.onPrimary,
+      color: colors.accentText,
       opacity: 0.8,
       textTransform: 'uppercase',
       letterSpacing: 0.5,
     },
     formCard: {
       backgroundColor: colors.surface,
-      borderRadius: 20,
-      padding: 18,
-      gap: 10,
-      ...cardShadow,
+      borderRadius: radius.xl,
+      padding: spacing.lg,
+      gap: spacing.md,
+      ...cardShadow, borderWidth: 1, borderColor: colors.border,
     },
     card: {
       backgroundColor: colors.surface,
-      borderRadius: 20,
-      padding: 18,
-      gap: 12,
-      ...cardShadow,
+      borderRadius: radius.xl,
+      padding: spacing.lg,
+      gap: spacing.md,
+      ...cardShadow, borderWidth: 1, borderColor: colors.border,
     },
-    label: { color: colors.textMuted, fontWeight: '600', fontSize: 13, marginTop: 2 },
-    chipRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+    label: { color: colors.textMuted, fontWeight: '600', fontSize: 13, marginTop: spacing.xxs },
+    chipRow: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
     chip: {
-      paddingHorizontal: 14,
-      paddingVertical: 8,
-      borderRadius: 20,
+      paddingHorizontal: spacing.lg,
+      paddingVertical: spacing.sm,
+      borderRadius: radius.xl,
       backgroundColor: colors.chipBackground,
     },
-    chipText: { color: colors.chipText, fontWeight: '700', fontSize: 13 },
+    chipText: { color: colors.chipText, fontWeight: '600', fontSize: 13 },
     input: {
       backgroundColor: colors.surfaceAlt,
-      borderRadius: 14,
-      padding: 14,
+      borderRadius: radius.md,
+      padding: spacing.lg,
       fontSize: 16,
       color: colors.text,
     },
@@ -394,48 +395,48 @@ const createStyles = (colors: ThemeColors) =>
     estimate: { color: colors.textMuted, fontSize: 12, fontStyle: 'italic' },
     saveBtn: {
       backgroundColor: colors.primary,
-      borderRadius: 16,
-      paddingVertical: 14,
+      borderRadius: radius.lg,
+      paddingVertical: spacing.lg,
       alignItems: 'center',
-      marginTop: 4,
+      marginTop: spacing.xs,
     },
     saveBtnText: {
       color: colors.onPrimary,
-      fontWeight: '800',
+      fontWeight: '600',
       fontSize: 16,
     },
     breakdownRow: {
       flexDirection: 'row',
       flexWrap: 'wrap',
-      gap: 8,
-      marginTop: 4,
+      gap: spacing.sm,
+      marginTop: spacing.xs,
     },
     breakdownChip: {
       flexDirection: 'row',
       alignItems: 'center',
-      gap: 6,
+      gap: spacing.sm,
       backgroundColor: colors.surfaceAlt,
-      borderRadius: 12,
-      paddingHorizontal: 10,
-      paddingVertical: 6,
+      borderRadius: radius.md,
+      paddingHorizontal: spacing.md,
+      paddingVertical: spacing.sm,
     },
     breakdownDot: { width: 8, height: 8, borderRadius: 4 },
     breakdownText: { color: colors.textMuted, fontSize: 12, fontWeight: '600' },
     empty: { color: colors.textMuted, fontStyle: 'italic' },
     entryRow: {
       backgroundColor: colors.surfaceAlt,
-      borderRadius: 16,
-      padding: 14,
+      borderRadius: radius.lg,
+      padding: spacing.lg,
       flexDirection: 'row',
       alignItems: 'center',
-      gap: 12,
+      gap: spacing.md,
     },
-    entryInfo: { flex: 1, gap: 4 },
-    entryHeader: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+    entryInfo: { flex: 1, gap: spacing.xs },
+    entryHeader: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
     typeDot: { width: 10, height: 10, borderRadius: 5 },
-    entryType: { color: colors.text, fontWeight: '800', fontSize: 15 },
+    entryType: { color: colors.text, fontWeight: '600', fontSize: 15 },
     entryDuration: { color: colors.textMuted, fontSize: 13 },
-    entryCal: { color: colors.primary, fontWeight: '700', fontSize: 13 },
+    entryCal: { color: colors.primary, fontWeight: '600', fontSize: 13 },
     entryNotes: { color: colors.textMuted, fontSize: 12, fontStyle: 'italic' },
     deleteBtn: {
       width: 40,

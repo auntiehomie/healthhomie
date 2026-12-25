@@ -5,6 +5,7 @@ import { useTheme } from '@/lib/theme/ThemeContext';
 import type { ThemeColors } from '@/lib/theme/tokens';
 import { cardShadow } from '@/lib/theme/shadow';
 
+import { radius, spacing } from '@/lib/theme/tokens';
 export function MetricCard({ label, value, helper, onPress }: { label: string; value: string; helper?: string; onPress?: () => void }) {
   const { colors } = useTheme();
   const styles = useMemo(() => createStyles(colors), [colors]);
@@ -32,14 +33,14 @@ const createStyles = (colors: ThemeColors) =>
     card: {
       flex: 1,
       minWidth: 145,
-      borderRadius: 20,
+      borderRadius: radius.xl,
       backgroundColor: colors.surfaceAlt,
-      padding: 16,
-      gap: 6,
-      ...cardShadow,
+      padding: spacing.lg,
+      gap: spacing.sm,
+      ...cardShadow, borderWidth: 1, borderColor: colors.border,
     },
     cardPressed: { opacity: 0.7 },
     label: { color: colors.textMuted, fontSize: 13, fontWeight: '600' },
-    value: { color: colors.text, fontSize: 24, fontWeight: '800' },
+    value: { color: colors.text, fontSize: 24, fontWeight: '600' },
     helper: { color: colors.textMuted, fontSize: 12 },
   });

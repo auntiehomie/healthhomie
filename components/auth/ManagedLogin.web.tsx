@@ -6,6 +6,7 @@ import { Linking, ScrollView, Text } from "react-native";
 import { getToken } from "@/lib/services/authClient";
 import { useTheme } from "@/lib/theme/ThemeContext";
 
+import { spacing } from '@/lib/theme/tokens';
 export default function ManagedLogin({
   register = false,
 }: {
@@ -37,14 +38,14 @@ export default function ManagedLogin({
     <ScrollView
       contentContainerStyle={{
         flexGrow: 1,
-        padding: 24,
-        gap: 20,
+        padding: spacing.xxl,
+        gap: spacing.xl,
         alignItems: "center",
         justifyContent: "center",
         backgroundColor: colors.background,
       }}
     >
-      <Text style={{ color: colors.text, fontSize: 28, fontWeight: "800" }}>
+      <Text style={{ color: colors.text, fontSize: 28, fontWeight: '600' }}>
         Howdy Morning ☀️
       </Text>
       <Text style={{ color: colors.textMuted, textAlign: "center" }}>

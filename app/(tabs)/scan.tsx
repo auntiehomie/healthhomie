@@ -15,6 +15,7 @@ import type { ThemeColors } from '@/lib/theme/tokens';
 import { typography } from '@/lib/theme/typography';
 import type { FoodItem } from '@/types/healthhomie';
 
+import { radius, spacing } from '@/lib/theme/tokens';
 export default function ScanScreen() {
   const { colors } = useTheme();
   const styles = useMemo(() => createStyles(colors), [colors]);
@@ -70,11 +71,11 @@ export default function ScanScreen() {
 const createStyles = (colors: ThemeColors) =>
   StyleSheet.create({
     fill: { flex: 1 },
-    container: { padding: 20, gap: 14, backgroundColor: colors.background },
+    container: { padding: spacing.xl, gap: spacing.lg, backgroundColor: colors.background },
     title: { ...typography.display1, color: colors.text },
     subtitle: { ...typography.bodyMedium, color: colors.textMuted },
-    loggedMessage: { color: colors.success, fontWeight: '700', textAlign: 'center' },
-    loggedSection: { gap: 10, alignItems: 'center' },
-    viewJournalButton: { backgroundColor: colors.primary, borderRadius: 16, paddingHorizontal: 20, paddingVertical: 12 },
-    viewJournalButtonText: { color: colors.onPrimary, fontWeight: '800', fontSize: 15 },
+    loggedMessage: { color: colors.success, fontWeight: '600', textAlign: 'center' },
+    loggedSection: { gap: spacing.md, alignItems: 'center' },
+    viewJournalButton: { backgroundColor: colors.primary, borderRadius: radius.lg, paddingHorizontal: spacing.xl, paddingVertical: spacing.md },
+    viewJournalButtonText: { color: colors.onPrimary, fontWeight: '600', fontSize: 15 },
   });

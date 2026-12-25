@@ -5,6 +5,7 @@ import { typography } from "@/lib/theme/typography";
 import { useMemo } from "react";
 import { PressableFeedback as Pressable } from "@/components/ui/PressableFeedback";
 
+import { radius, spacing } from '@/lib/theme/tokens';
 const AFFILIATE_LINKS = [
   {
     brand: "Oura Ring",
@@ -168,52 +169,52 @@ export default function B2BWellnessScreen() {
 const createStyles = (colors: ThemeColors) =>
   StyleSheet.create({
     fill: { flex: 1 },
-    container: { padding: 20, gap: 16, backgroundColor: colors.background },
+    container: { padding: spacing.xl, gap: spacing.lg, backgroundColor: colors.background },
     title: { ...typography.display1, color: colors.text },
     subtitle: { ...typography.bodyMedium, color: colors.textMuted },
     card: {
       backgroundColor: colors.surface,
-      borderRadius: 24,
-      padding: 18,
-      gap: 10,
+      borderRadius: radius.xl,
+      padding: spacing.lg,
+      gap: spacing.md,
     },
-    cardTitle: { fontSize: 20, fontWeight: "800", color: colors.text },
+    cardTitle: { fontSize: 20, fontWeight: '600', color: colors.text },
     cardText: { color: colors.textMuted, lineHeight: 20 },
     tierCard: {
       backgroundColor: colors.surfaceAlt,
-      borderRadius: 16,
-      padding: 16,
-      marginTop: 12,
-      gap: 6,
+      borderRadius: radius.lg,
+      padding: spacing.lg,
+      marginTop: spacing.md,
+      gap: spacing.sm,
     },
     tierHeader: {
       flexDirection: "row",
       justifyContent: "space-between",
       alignItems: "baseline",
     },
-    tierName: { fontSize: 18, fontWeight: "800", color: colors.text },
-    tierPrice: { fontSize: 22, fontWeight: "900", color: colors.primary },
+    tierName: { fontSize: 18, fontWeight: '600', color: colors.text },
+    tierPrice: { fontSize: 22, fontWeight: '600', color: colors.primary },
     tierPeriod: { fontSize: 12, color: colors.textMuted, fontWeight: "400" },
-    featureItem: { color: colors.textMuted, fontSize: 14, marginLeft: 4 },
+    featureItem: { color: colors.textMuted, fontSize: 14, marginLeft: spacing.xs },
     tierCta: {
       backgroundColor: colors.primary,
-      borderRadius: 14,
-      padding: 12,
+      borderRadius: radius.md,
+      padding: spacing.md,
       alignItems: "center",
-      marginTop: 8,
+      marginTop: spacing.sm,
     },
-    tierCtaText: { color: colors.onPrimary, fontWeight: "800" },
+    tierCtaText: { color: colors.onPrimary, fontWeight: '600' },
     affiliateRow: {
       flexDirection: "row",
       justifyContent: "space-between",
       alignItems: "center",
       backgroundColor: colors.surfaceAlt,
-      borderRadius: 14,
-      padding: 12,
-      marginTop: 8,
+      borderRadius: radius.md,
+      padding: spacing.md,
+      marginTop: spacing.sm,
     },
     affiliateInfo: { flex: 1 },
-    affiliateBrand: { fontSize: 16, fontWeight: "700", color: colors.text },
-    affiliateDesc: { fontSize: 13, color: colors.textMuted, marginTop: 2 },
-    affiliateLink: { color: colors.primary, fontWeight: "700" },
+    affiliateBrand: { fontSize: 16, fontWeight: '600', color: colors.text },
+    affiliateDesc: { fontSize: 13, color: colors.textMuted, marginTop: spacing.xxs },
+    affiliateLink: { color: colors.primary, fontWeight: '600' },
   });

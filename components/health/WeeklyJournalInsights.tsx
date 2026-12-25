@@ -10,6 +10,7 @@ import { journalInsightSuggestion } from '@/lib/domain/journalInsightSuggestions
 import { getHealthMetricsHistory } from '@/lib/services/healthMetricsClient';
 import { useTheme } from '@/lib/theme/ThemeContext';
 
+import { radius, spacing } from '@/lib/theme/tokens';
 export function WeeklyJournalInsights() {
   const { colors } = useTheme();
   const [report, setReport] = useState<ReturnType<typeof weeklyJournalInsights> | null>(null);
@@ -24,14 +25,14 @@ export function WeeklyJournalInsights() {
       }).catch(() => { if (active) { setError(true); setReport(null); } });
     return () => { active = false; };
   }, []));
-  return <View style={{ backgroundColor: colors.surface, padding: 16, borderRadius: 20, gap: 8 }}>
-    <Text style={{ color: colors.text, fontWeight: '800', fontSize: 17 }}>Weekly journal → outcomes</Text>
+  return <View style={{ backgroundColor: colors.surface, padding: spacing.lg, borderRadius: radius.xl, gap: spacing.sm }}>
+    <Text style={{ color: colors.text, fontWeight: '600', fontSize: 17 }}>Weekly journal → outcomes</Text>
     <Text style={{ color: colors.textMuted }}>{error ? 'Could not load insights. Reopen Trends to retry.' : report ? `28-day evidence window: ${report.start} – ${report.end}. Updated weekly.` : 'Loading weekly insights…'}</Text>
     {report?.insights.map(insight => {
       const suggestion = journalInsightSuggestion(insight);
-      return <View key={insight.id} style={{ gap: 6, paddingVertical: 8 }}>
+      return <View key={insight.id} style={{ gap: spacing.sm, paddingVertical: spacing.sm }}>
         <Text style={{ color: colors.text }}>{insight.text}</Text>
-        <Text style={{ color: colors.text, fontWeight: '700' }}>What to try next</Text>
+        <Text style={{ color: colors.text, fontWeight: '600' }}>What to try next</Text>
         <Text style={{ color: colors.textMuted }}>{suggestion.evidenceTag}</Text>
         <Text style={{ color: colors.text }}>{suggestion.action}</Text>
       </View>;

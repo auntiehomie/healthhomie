@@ -7,6 +7,7 @@ import { useTheme } from '@/lib/theme/ThemeContext';
 import type { ThemeColors } from '@/lib/theme/tokens';
 import { typography } from '@/lib/theme/typography';
 
+import { radius, spacing } from '@/lib/theme/tokens';
 export default function ResetPasswordScreen() {
   const { colors } = useTheme();
   const styles = useMemo(() => createStyles(colors), [colors]);
@@ -85,12 +86,12 @@ export default function ResetPasswordScreen() {
 
 const createStyles = (colors: ThemeColors) =>
   StyleSheet.create({
-    container: { flexGrow: 1, padding: 24, gap: 14, backgroundColor: colors.background, justifyContent: 'center' },
+    container: { flexGrow: 1, padding: spacing.xxl, gap: spacing.lg, backgroundColor: colors.background, justifyContent: 'center' },
     title: { ...typography.display2, color: colors.text, textAlign: 'center' },
-    subtitle: { ...typography.bodyMedium, color: colors.textMuted, textAlign: 'center', marginBottom: 12 },
-    input: { backgroundColor: colors.surface, borderRadius: 16, padding: 14, fontSize: 16, color: colors.text },
+    subtitle: { ...typography.bodyMedium, color: colors.textMuted, textAlign: 'center', marginBottom: spacing.md },
+    input: { backgroundColor: colors.surface, borderRadius: radius.lg, padding: spacing.lg, fontSize: 16, color: colors.text },
     error: { color: colors.danger, fontWeight: '600', textAlign: 'center' },
-    button: { backgroundColor: colors.primary, borderRadius: 16, padding: 16, alignItems: 'center', marginTop: 8 },
+    button: { backgroundColor: colors.primary, borderRadius: radius.lg, padding: spacing.lg, alignItems: 'center', marginTop: spacing.sm },
     buttonDisabled: { opacity: 0.6 },
-    buttonText: { color: colors.onPrimary, fontWeight: '800', fontSize: 16 },
+    buttonText: { color: colors.onPrimary, fontWeight: '600', fontSize: 16 },
   });

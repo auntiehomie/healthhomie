@@ -13,6 +13,7 @@ import type { ThemeColors } from "@/lib/theme/tokens";
 import { typography } from "@/lib/theme/typography";
 import { todayKey } from "@/lib/domain/nutrition";
 
+import { radius, spacing } from '@/lib/theme/tokens';
 export type DayIndicatorType = "food" | "exercise" | "mood" | "weight";
 
 export type DayCompliance = {
@@ -58,13 +59,13 @@ export function CalendarStrip({
   ): string => {
     switch (type) {
       case "food":
-        return "#22c55e";
+        return colors.chart.readiness;
       case "exercise":
-        return "#3b82f6";
+        return colors.chart.protein;
       case "mood":
-        return "#f59e0b";
+        return colors.chart.mood;
       case "weight":
-        return "#8b5cf6";
+        return colors.chart.weight;
     }
   };
 
@@ -133,44 +134,44 @@ const createStyles = (colors: ThemeColors) =>
       backgroundColor: colors.surface,
       borderBottomWidth: 1,
       borderBottomColor: colors.border,
-      paddingVertical: 10,
+      paddingVertical: spacing.md,
     },
     scroll: {
-      gap: 4,
+      gap: spacing.xs,
       alignItems: "center",
     },
     dayCell: {
       width: 52,
-      paddingVertical: 8,
-      borderRadius: 16,
+      paddingVertical: spacing.sm,
+      borderRadius: radius.lg,
       alignItems: "center",
-      gap: 2,
+      gap: spacing.xxs,
     },
     dayCellToday: {
-      backgroundColor: colors.primary,
+      backgroundColor: colors.accentSoft,
     },
     dayName: {
       fontSize: 10,
-      fontWeight: "700",
+      fontWeight: '600',
       color: colors.textMuted,
       textTransform: "uppercase",
     },
     dayNameToday: {
-      color: colors.onPrimary,
+      color: colors.accentText,
     },
     dayNum: {
       ...typography.title2,
       color: colors.text,
     },
     dayNumToday: {
-      color: colors.onPrimary,
+      color: colors.accentText,
     },
     indicatorRow: {
       flexDirection: "row",
       justifyContent: "center",
       height: 8,
-      gap: 2,
-      marginTop: 2,
+      gap: spacing.xxs,
+      marginTop: spacing.xxs,
     },
     indicator: {
       width: 6,

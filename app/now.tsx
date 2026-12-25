@@ -5,6 +5,7 @@ import { typography } from '@/lib/theme/typography';
 import { useMemo } from 'react';
 import { PressableFeedback as Pressable } from '@/components/ui/PressableFeedback';
 
+import { radius, spacing } from '@/lib/theme/tokens';
 export default function NowScreen() {
   const { colors } = useTheme();
   const styles = useMemo(() => createStyles(colors), [colors]);
@@ -86,49 +87,49 @@ const createStyles = (colors: ThemeColors) =>
       backgroundColor: colors.background,
     },
     content: {
-      padding: 24,
+      padding: spacing.xxl,
       paddingBottom: 48,
     },
     heading: {
       ...typography.display2,
       color: colors.text,
-      marginBottom: 4,
+      marginBottom: spacing.xs,
     },
     subtitle: {
       ...typography.bodyMedium,
       color: colors.textMuted,
-      marginBottom: 24,
+      marginBottom: spacing.xxl,
     },
     section: {
-      marginBottom: 28,
+      marginBottom: spacing.xxxl,
     },
     sectionTitle: {
       ...typography.title2,
       color: colors.text,
-      marginBottom: 12,
+      marginBottom: spacing.md,
     },
     listItem: {
       ...typography.bodyMedium,
       color: colors.textMuted,
-      marginBottom: 6,
-      paddingLeft: 8,
+      marginBottom: spacing.sm,
+      paddingLeft: spacing.sm,
     },
     footer: {
       ...typography.caption,
       color: colors.textMuted,
-      marginTop: 16,
-      marginBottom: 24,
+      marginTop: spacing.lg,
+      marginBottom: spacing.xxl,
       lineHeight: 20,
     },
     linkButton: {
       backgroundColor: colors.primary,
-      paddingVertical: 12,
-      paddingHorizontal: 24,
-      borderRadius: 12,
+      paddingVertical: spacing.md,
+      paddingHorizontal: spacing.xxl,
+      borderRadius: radius.md,
       alignSelf: 'flex-start',
     },
     linkButtonText: {
-      color: '#fff',
+      color: colors.onPrimary,
       fontWeight: '600',
     },
   });

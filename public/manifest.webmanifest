@@ -5,8 +5,8 @@
   "start_url": "/",
   "id": "/",
   "display": "standalone",
-  "background_color": "#f8fafc",
-  "theme_color": "#2563eb",
+  "background_color": "#f6f5f2",
+  "theme_color": "#f6f5f2",
   "icons": [
     { "src": "/pwa-icon.png", "sizes": "1024x1024", "type": "image/png", "purpose": "any" },
     { "src": "/pwa-icon-maskable.png", "sizes": "1024x1024", "type": "image/png", "purpose": "maskable" }

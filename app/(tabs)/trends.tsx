@@ -23,6 +23,7 @@ import { typography } from '@/lib/theme/typography';
 import { cardShadow } from '@/lib/theme/shadow';
 import type { DailyNutritionSummary, ExerciseEntry, WeightLog } from '@/types/healthhomie';
 
+import { radius, spacing } from '@/lib/theme/tokens';
 type TimeRange = 7 | 30 | 90;
 const TIME_RANGES: TimeRange[] = [7, 30, 90];
 
@@ -165,15 +166,15 @@ function SimpleLineChart({
 
       {/* Legend */}
       {(yLabel || targetLabel) ? (
-        <View style={{ flexDirection: 'row', gap: 16, paddingHorizontal: CHART_PADDING.left, marginBottom: 4 }}>
+        <View style={{ flexDirection: 'row', gap: spacing.lg, paddingHorizontal: CHART_PADDING.left, marginBottom: spacing.xs }}>
           {yLabel ? (
-            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
               <View style={{ width: 12, height: 3, borderRadius: 2, backgroundColor: color }} />
               <Text style={{ fontSize: 11, color: colors.textMuted }}>{yLabel}</Text>
             </View>
           ) : null}
           {targetLabel ? (
-            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
               <View style={{ width: 12, height: 0, borderTopWidth: 1, borderColor: color, borderStyle: 'dashed', opacity: 0.5 }} />
               <Text style={{ fontSize: 11, color: colors.textMuted }}>{targetLabel}</Text>
             </View>
@@ -217,11 +218,11 @@ function MacroBarChart({
         return (
           <View key={i}>
             {/* Protein bar */}
-            <Rect x={gx} y={pad.top + plotH - proteinH} width={barWidth} height={Math.max(0, proteinH)} rx={1} fill={colors.primary} />
+            <Rect x={gx} y={pad.top + plotH - proteinH} width={barWidth} height={Math.max(0, proteinH)} rx={1} fill={colors.chart.protein} />
             {/* Carbs bar */}
-            <Rect x={gx + barWidth + 1} y={pad.top + plotH - carbsH} width={barWidth} height={Math.max(0, carbsH)} rx={1} fill={colors.warning} />
+            <Rect x={gx + barWidth + 1} y={pad.top + plotH - carbsH} width={barWidth} height={Math.max(0, carbsH)} rx={1} fill={colors.chart.carbs} />
             {/* Fat bar */}
-            <Rect x={gx + (barWidth + 1) * 2} y={pad.top + plotH - fatH} width={barWidth} height={Math.max(0, fatH)} rx={1} fill="#e2725a" />
+            <Rect x={gx + (barWidth + 1) * 2} y={pad.top + plotH - fatH} width={barWidth} height={Math.max(0, fatH)} rx={1} fill={colors.chart.fat} />
             {/* Label - show every Nth */}
             {(() => {
               const showLabel = barCount <= 10 || i % Math.ceil(barCount / 7) === 0 || i === barCount - 1;
@@ -264,7 +265,7 @@ function MoodTrend({
       {valid.map((d, i) => {
         const x = pad.left + i * (plotW / valid.length) + (plotW / valid.length - barW) / 2;
         const barH = (d.score! / 5) * plotH;
-        const barColor = d.score! >= 4 ? colors.success : d.score! >= 3 ? colors.warning : d.score! >= 2 ? '#f59e0b' : colors.danger;
+        const barColor = d.score! >= 4 ? colors.success : d.score! >= 3 ? colors.warning : d.score! >= 2 ? colors.chart.fat : colors.danger;
         return (
           <View key={i}>
             <Rect x={x} y={pad.top + plotH - barH} width={barW} height={Math.max(2, barH)} rx={3} fill={barColor} />
@@ -415,9 +416,9 @@ export default function TrendsScreen() {
   if (!loaded) {
     return (
       <ScrollView style={styles.fill} contentContainerStyle={styles.container}>
-        <Skeleton style={{ height: 32, width: '40%', marginBottom: 8 }} />
-        <Skeleton style={{ height: 200, width: '100%', marginBottom: 12 }} />
-        <Skeleton style={{ height: 200, width: '100%', marginBottom: 12 }} />
+        <Skeleton style={{ height: 32, width: '40%', marginBottom: spacing.sm }} />
+        <Skeleton style={{ height: 200, width: '100%', marginBottom: spacing.md }} />
+        <Skeleton style={{ height: 200, width: '100%', marginBottom: spacing.md }} />
         <Skeleton style={{ height: 200, width: '100%' }} />
       </ScrollView>
     );
@@ -491,17 +492,17 @@ export default function TrendsScreen() {
       {/* Macro adherence */}
       <View style={styles.chartCard}>
         <Text style={styles.chartTitle}>Macro adherence</Text>
-        <View style={{ flexDirection: 'row', gap: 16, paddingHorizontal: CHART_PADDING.left, marginBottom: 4 }}>
-          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
-            <View style={{ width: 10, height: 10, borderRadius: 2, backgroundColor: colors.primary }} />
+        <View style={{ flexDirection: 'row', gap: spacing.lg, paddingHorizontal: CHART_PADDING.left, marginBottom: spacing.xs }}>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.xs }}>
+            <View style={{ width: 10, height: 10, borderRadius: 2, backgroundColor: colors.chart.protein }} />
             <Text style={{ fontSize: 10, color: colors.textMuted }}>Protein</Text>
           </View>
-          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
-            <View style={{ width: 10, height: 10, borderRadius: 2, backgroundColor: colors.warning }} />
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.xs }}>
+            <View style={{ width: 10, height: 10, borderRadius: 2, backgroundColor: colors.chart.carbs }} />
             <Text style={{ fontSize: 10, color: colors.textMuted }}>Carbs</Text>
           </View>
-          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
-            <View style={{ width: 10, height: 10, borderRadius: 2, backgroundColor: '#e2725a' }} />
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.xs }}>
+            <View style={{ width: 10, height: 10, borderRadius: 2, backgroundColor: colors.chart.fat }} />
             <Text style={{ fontSize: 10, color: colors.textMuted }}>Fat</Text>
           </View>
         </View>
@@ -514,7 +515,7 @@ export default function TrendsScreen() {
         {weightLogs.length > 0 ? (
           <SimpleLineChart
             data={weightData}
-            color="#8b5cf6"
+            color={colors.chart.weight}
             yLabel="kg"
             width={chartWidth}
             emptyMessage="Log weight to see your trend here"
@@ -532,7 +533,7 @@ export default function TrendsScreen() {
         <Text style={styles.chartTitle}>Movement — Steps</Text>
         <SimpleLineChart
           data={stepsData}
-          color="#06b6d4"
+          color={colors.chart.steps}
           yLabel="steps"
           width={chartWidth}
           emptyMessage="No step data available. Connect a health provider in Settings."
@@ -544,7 +545,7 @@ export default function TrendsScreen() {
         <Text style={styles.chartTitle}>Readiness score</Text>
         <SimpleLineChart
           data={activeEnergyData}
-          color="#22c55e"
+          color={colors.chart.readiness}
           yLabel="score"
           width={chartWidth}
           emptyMessage="No readiness data. Connect Oura or Fitbit in Settings."
@@ -566,56 +567,56 @@ export default function TrendsScreen() {
 const createStyles = (colors: ThemeColors) =>
   StyleSheet.create({
     fill: { flex: 1 },
-    container: { padding: 20, gap: 16, backgroundColor: colors.background },
+    container: { padding: spacing.xl, gap: spacing.lg, backgroundColor: colors.background },
     title: { ...typography.display1, color: colors.text },
     subtitle: { ...typography.bodyMedium, color: colors.textMuted },
     toggleRow: {
       flexDirection: 'row',
-      gap: 8,
+      gap: spacing.sm,
       backgroundColor: colors.chipBackground,
-      borderRadius: 14,
-      padding: 4,
+      borderRadius: radius.md,
+      padding: spacing.xs,
       alignSelf: 'flex-start',
     },
     toggleBtn: {
-      paddingHorizontal: 18,
-      paddingVertical: 8,
-      borderRadius: 10,
+      paddingHorizontal: spacing.lg,
+      paddingVertical: spacing.sm,
+      borderRadius: radius.sm,
     },
-    toggleBtnActive: { backgroundColor: colors.primary },
-    toggleText: { color: colors.chipText, fontWeight: '700', fontSize: 14 },
-    toggleTextActive: { color: colors.onPrimary },
+    toggleBtnActive: { backgroundColor: colors.accentSoft },
+    toggleText: { color: colors.chipText, fontWeight: '600', fontSize: 14 },
+    toggleTextActive: { color: colors.accentText },
     summaryRow: {
       flexDirection: 'row',
       flexWrap: 'wrap',
-      gap: 10,
+      gap: spacing.md,
     },
     summaryCard: {
       flex: 1,
       minWidth: 100,
       backgroundColor: colors.surfaceAlt,
-      borderRadius: 16,
-      padding: 14,
-      gap: 4,
-      ...cardShadow,
+      borderRadius: radius.lg,
+      padding: spacing.lg,
+      gap: spacing.xs,
+      ...cardShadow, borderWidth: 1, borderColor: colors.border,
     },
     summaryLabel: { color: colors.textMuted, fontSize: 12, fontWeight: '600' },
-    summaryValue: { color: colors.text, fontSize: 22, fontWeight: '800' },
+    summaryValue: { color: colors.text, fontSize: 22, fontWeight: '600' },
     summaryHelper: { color: colors.textMuted, fontSize: 11 },
     chartCard: {
       backgroundColor: colors.surface,
-      borderRadius: 20,
-      padding: 16,
-      gap: 8,
-      ...cardShadow,
+      borderRadius: radius.xl,
+      padding: spacing.lg,
+      gap: spacing.sm,
+      ...cardShadow, borderWidth: 1, borderColor: colors.border,
     },
-    chartTitle: { fontSize: 17, fontWeight: '800', color: colors.text },
+    chartTitle: { fontSize: 17, fontWeight: '600', color: colors.text },
     emptyState: {
       height: 100,
       alignItems: 'center',
       justifyContent: 'center',
-      gap: 4,
+      gap: spacing.xs,
     },
     emptyText: { color: colors.textMuted, fontWeight: '600' },
-    emptyAction: { color: colors.primary, fontWeight: '700', fontSize: 13 },
+    emptyAction: { color: colors.primary, fontWeight: '600', fontSize: 13 },
   });

@@ -9,19 +9,20 @@ import { searchUsdaFoods } from '@/lib/services/nutritionApi';
 import { useTheme } from '@/lib/theme/ThemeContext';
 import type { FoodItem } from '@/types/healthhomie';
 
+import { radius, spacing } from '@/lib/theme/tokens';
 type Part = { id: string; query: string; candidates: FoodItem[]; food: FoodItem | null; servings: string; error?: string };
 
 export function MealBuilder({ date, hour, savedFoods, onSaved }: { date: string; hour: number; savedFoods: FoodItem[]; onSaved: () => Promise<void> }) {
   const { colors } = useTheme();
   const styles = useMemo(() => StyleSheet.create({
-    box: { padding: 16, borderRadius: 16, backgroundColor: colors.surfaceAlt, gap: 10 },
-    title: { color: colors.text, fontSize: 17, fontWeight: '700' },
+    box: { padding: spacing.lg, borderRadius: radius.lg, backgroundColor: colors.surfaceAlt, gap: spacing.md },
+    title: { color: colors.text, fontSize: 17, fontWeight: '600' },
     text: { color: colors.text }, muted: { color: colors.textMuted },
-    input: { padding: 10, borderRadius: 8, backgroundColor: colors.surface, color: colors.text },
-    button: { padding: 10, borderRadius: 8, backgroundColor: colors.primary, alignItems: 'center' },
-    buttonText: { color: colors.onPrimary, fontWeight: '700' },
-    row: { padding: 10, borderRadius: 8, backgroundColor: colors.surface, gap: 7 },
-    link: { color: colors.primary, fontWeight: '700', paddingVertical: 5 },
+    input: { padding: spacing.md, borderRadius: radius.sm, backgroundColor: colors.surface, color: colors.text },
+    button: { padding: spacing.md, borderRadius: radius.sm, backgroundColor: colors.primary, alignItems: 'center' },
+    buttonText: { color: colors.onPrimary, fontWeight: '600' },
+    row: { padding: spacing.md, borderRadius: radius.sm, backgroundColor: colors.surface, gap: spacing.sm },
+    link: { color: colors.primary, fontWeight: '600', paddingVertical: spacing.xs },
     error: { color: colors.danger },
   }), [colors]);
   const [description, setDescription] = useState('');

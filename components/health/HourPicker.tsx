@@ -11,6 +11,7 @@ import { PressableFeedback as Pressable } from "@/components/ui/PressableFeedbac
 import { useTheme } from "@/lib/theme/ThemeContext";
 import type { ThemeColors } from "@/lib/theme/tokens";
 
+import { radius, spacing } from '@/lib/theme/tokens';
 const HOUR_CHIP_WIDTH = 60;
 
 export function HourPicker({
@@ -68,19 +69,19 @@ export function HourPicker({
 
 const createStyles = (colors: ThemeColors) =>
   StyleSheet.create({
-    wrapper: { gap: 8 },
-    label: { color: colors.text, fontWeight: "800" },
+    wrapper: { gap: spacing.sm },
+    label: { color: colors.text, fontWeight: '600' },
     scroll: { flexGrow: 0 },
-    row: { flexDirection: "row", gap: 8 },
+    row: { flexDirection: "row", gap: spacing.sm },
     chip: {
       width: HOUR_CHIP_WIDTH,
       alignItems: "center",
-      paddingHorizontal: 6,
-      paddingVertical: 8,
-      borderRadius: 999,
+      paddingHorizontal: spacing.sm,
+      paddingVertical: spacing.sm,
+      borderRadius: radius.pill,
       backgroundColor: colors.chipBackground,
     },
-    chipActive: { backgroundColor: colors.primary },
-    chipText: { color: colors.chipText, fontWeight: "700", fontSize: 13 },
-    chipTextActive: { color: colors.onPrimary },
+    chipActive: { backgroundColor: colors.accentSoft },
+    chipText: { color: colors.chipText, fontWeight: '600', fontSize: 13 },
+    chipTextActive: { color: colors.accentText },
   });

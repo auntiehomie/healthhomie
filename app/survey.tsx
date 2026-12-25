@@ -9,6 +9,7 @@ import { useTheme } from '@/lib/theme/ThemeContext';
 import type { ThemeColors } from '@/lib/theme/tokens';
 import { typography } from '@/lib/theme/typography';
 
+import { radius, spacing } from '@/lib/theme/tokens';
 const MOVEMENT_OPTIONS = ['Sedentary', 'Lightly active', 'Moderately active', 'Very active', 'Extremely active'];
 const REVIEW_FREQUENCY_OPTIONS = ['Never', 'Rarely', 'Weekly', 'Daily'];
 
@@ -291,28 +292,28 @@ export default function SurveyScreen() {
 
 const createStyles = (colors: ThemeColors) =>
   StyleSheet.create({
-    container: { padding: 20, gap: 16, backgroundColor: colors.background },
+    container: { padding: spacing.xl, gap: spacing.lg, backgroundColor: colors.background },
     title: { ...typography.display1, color: colors.text },
     subtitle: { ...typography.bodyMedium, color: colors.textMuted },
-    card: { backgroundColor: colors.surface, borderRadius: 24, padding: 18, gap: 10 },
-    cardTitle: { fontSize: 20, fontWeight: '800', color: colors.text, marginBottom: 4 },
-    label: { fontSize: 13, fontWeight: '700', color: colors.text, marginTop: 6 },
+    card: { backgroundColor: colors.surface, borderRadius: radius.xl, padding: spacing.lg, gap: spacing.md },
+    cardTitle: { fontSize: 20, fontWeight: '600', color: colors.text, marginBottom: spacing.xs },
+    label: { fontSize: 13, fontWeight: '600', color: colors.text, marginTop: spacing.sm },
     helperText: { color: colors.textMuted, lineHeight: 18, fontSize: 12 },
-    input: { backgroundColor: colors.background, borderRadius: 14, padding: 12, fontSize: 15, color: colors.text },
+    input: { backgroundColor: colors.background, borderRadius: radius.md, padding: spacing.md, fontSize: 15, color: colors.text },
     multiline: { minHeight: 80, textAlignVertical: 'top' },
-    unlockRow: { flexDirection: 'row', gap: 8, alignItems: 'center' },
+    unlockRow: { flexDirection: 'row', gap: spacing.sm, alignItems: 'center' },
     unlockInput: { flex: 1 },
-    smallButton: { backgroundColor: colors.primary, borderRadius: 14, paddingVertical: 12, paddingHorizontal: 16 },
-    smallButtonText: { color: colors.onPrimary, fontWeight: '800' },
-    linkText: { color: colors.primary, fontWeight: '700', fontSize: 12 },
-    chipRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-    chip: { backgroundColor: colors.chipBackground, borderRadius: 999, paddingVertical: 8, paddingHorizontal: 14 },
-    chipActive: { backgroundColor: colors.primary },
-    chipText: { color: colors.chipText, fontWeight: '700', fontSize: 12 },
-    chipTextActive: { color: colors.onPrimary },
-    status: { color: colors.primary, fontWeight: '700', textAlign: 'center' },
+    smallButton: { backgroundColor: colors.primary, borderRadius: radius.md, paddingVertical: spacing.md, paddingHorizontal: spacing.lg },
+    smallButtonText: { color: colors.onPrimary, fontWeight: '600' },
+    linkText: { color: colors.primary, fontWeight: '600', fontSize: 12 },
+    chipRow: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
+    chip: { backgroundColor: colors.chipBackground, borderRadius: radius.pill, paddingVertical: spacing.sm, paddingHorizontal: spacing.lg },
+    chipActive: { backgroundColor: colors.accentSoft },
+    chipText: { color: colors.chipText, fontWeight: '600', fontSize: 12 },
+    chipTextActive: { color: colors.accentText },
+    status: { color: colors.primary, fontWeight: '600', textAlign: 'center' },
     error: { color: colors.danger, fontWeight: '600' },
-    button: { backgroundColor: colors.primary, borderRadius: 16, padding: 16, alignItems: 'center' },
+    button: { backgroundColor: colors.primary, borderRadius: radius.lg, padding: spacing.lg, alignItems: 'center' },
     buttonDisabled: { opacity: 0.6 },
-    buttonText: { color: colors.onPrimary, fontWeight: '800', fontSize: 16 },
+    buttonText: { color: colors.onPrimary, fontWeight: '600', fontSize: 16 },
   });

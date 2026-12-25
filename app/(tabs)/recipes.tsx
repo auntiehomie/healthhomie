@@ -10,6 +10,7 @@ import type { ThemeColors } from '@/lib/theme/tokens';
 import { typography } from '@/lib/theme/typography';
 import type { Recipe } from '@/types/healthhomie';
 
+import { radius, spacing } from '@/lib/theme/tokens';
 export default function RecipesScreen() {
   const { colors } = useTheme();
   const styles = useMemo(() => createStyles(colors), [colors]);
@@ -108,22 +109,22 @@ export default function RecipesScreen() {
 const createStyles = (colors: ThemeColors) =>
   StyleSheet.create({
     fill: { flex: 1 },
-    container: { padding: 20, gap: 14, backgroundColor: colors.background },
-    header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', gap: 12 },
+    container: { padding: spacing.xl, gap: spacing.lg, backgroundColor: colors.background },
+    header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', gap: spacing.md },
     title: { ...typography.display1, color: colors.text },
     subtitle: { ...typography.bodyMedium, color: colors.textMuted, maxWidth: 260 },
-    newButton: { backgroundColor: colors.primary, borderRadius: 12, paddingHorizontal: 16, paddingVertical: 10 },
-    newButtonText: { color: colors.onPrimary, fontWeight: '800' },
+    newButton: { backgroundColor: colors.primary, borderRadius: radius.md, paddingHorizontal: spacing.lg, paddingVertical: spacing.md },
+    newButtonText: { color: colors.onPrimary, fontWeight: '600' },
     error: { color: colors.danger, fontWeight: '600' },
-    emptyState: { alignItems: 'center', padding: 40, gap: 12 },
+    emptyState: { alignItems: 'center', padding: 40, gap: spacing.md },
     emptyEmoji: { fontSize: 48 },
-    emptyTitle: { fontSize: 18, fontWeight: '800', color: colors.text },
+    emptyTitle: { fontSize: 18, fontWeight: '600', color: colors.text },
     muted: { color: colors.textMuted, fontSize: 13, textAlign: 'center' },
-    recipeCard: { backgroundColor: colors.surface, borderRadius: 18, padding: 16, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 },
-    recipeInfo: { flex: 1, gap: 4 },
-    recipeName: { fontSize: 17, fontWeight: '800', color: colors.text },
+    recipeCard: { backgroundColor: colors.surface, borderRadius: radius.lg, padding: spacing.lg, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: spacing.md },
+    recipeInfo: { flex: 1, gap: spacing.xs },
+    recipeName: { fontSize: 17, fontWeight: '600', color: colors.text },
     recipeMeta: { color: colors.textMuted, fontSize: 13 },
-    recipeMacros: { color: colors.primary, fontWeight: '700', fontSize: 13 },
+    recipeMacros: { color: colors.primary, fontWeight: '600', fontSize: 13 },
     deleteButton: { width: 40, height: 40, borderRadius: 20, backgroundColor: colors.surfaceAlt, alignItems: 'center', justifyContent: 'center' },
     deleteButtonPressed: { opacity: 0.65 },
   });

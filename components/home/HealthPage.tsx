@@ -28,9 +28,9 @@ import { typography } from '@/lib/theme/typography';
 import { cardShadow } from '@/lib/theme/shadow';
 import type { DailyNutritionSummary } from '@/types/healthhomie';
 
+import { radius, spacing } from '@/lib/theme/tokens';
 const INSIGHTS_WINDOW_DAYS = 30;
 
-const FAT_COLOR = '#e2725a';
 
 // ── Types ──────────────────────────────────────────────────────────────────────
 interface OuraDaily {
@@ -326,9 +326,9 @@ export function HealthPage() {
             <MetricCard label="Food entries" value={`${summary.entries}`} helper="Consistency beats perfection" />
           </View>
           <View style={styles.macroRow}>
-            <MacroRing label="Protein" actual={summary.proteinG} target={goal.proteinTargetG} color={colors.primary} />
-            <MacroRing label="Carbs" actual={summary.carbsG} target={goal.carbsG} color={colors.warning} />
-            <MacroRing label="Fat" actual={summary.fatG} target={goal.fatG} color={FAT_COLOR} />
+            <MacroRing label="Protein" actual={summary.proteinG} target={goal.proteinTargetG} color={colors.chart.protein} />
+            <MacroRing label="Carbs" actual={summary.carbsG} target={goal.carbsG} color={colors.chart.carbs} />
+            <MacroRing label="Fat" actual={summary.fatG} target={goal.fatG} color={colors.chart.fat} />
           </View>
         </View>
 
@@ -527,9 +527,9 @@ export function HealthPage() {
           <MetricCard label="Food entries" value={`${summary.entries}`} helper="Consistency beats perfection" />
         </View>
         <View style={styles.macroRow}>
-          <MacroRing label="Protein" actual={summary.proteinG} target={goal.proteinTargetG} color={colors.primary} />
-          <MacroRing label="Carbs" actual={summary.carbsG} target={goal.carbsG} color={colors.warning} />
-          <MacroRing label="Fat" actual={summary.fatG} target={goal.fatG} color={FAT_COLOR} />
+          <MacroRing label="Protein" actual={summary.proteinG} target={goal.proteinTargetG} color={colors.chart.protein} />
+          <MacroRing label="Carbs" actual={summary.carbsG} target={goal.carbsG} color={colors.chart.carbs} />
+          <MacroRing label="Fat" actual={summary.fatG} target={goal.fatG} color={colors.chart.fat} />
         </View>
       </View>
 
@@ -562,47 +562,47 @@ function InsightsCard({ insights, loading, styles }: { insights: Insight[]; load
 
 const markdownStyles = (colors: ThemeColors) => ({
   body: { color: colors.text, fontSize: 14 },
-  heading3: { color: colors.text, fontSize: 14, fontWeight: '800' as const, marginTop: 8, marginBottom: 2 },
+  heading3: { color: colors.text, fontSize: 14, fontWeight: '600' as const, marginTop: spacing.sm, marginBottom: spacing.xxs },
 });
 
 const createStyles = (colors: ThemeColors) =>
   StyleSheet.create({
     fill:           { flex: 1 },
-    container:      { padding: 20, gap: 16, backgroundColor: colors.background, paddingBottom: 40 },
-    center:         { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 30, gap: 16, backgroundColor: colors.background },
-    hero:           { gap: 4, paddingTop: 10 },
-    eyebrow:        { color: colors.primary, fontWeight: '800', textTransform: 'uppercase', letterSpacing: 1, fontSize: 12 },
+    container:      { padding: spacing.xl, gap: spacing.lg, backgroundColor: colors.background, paddingBottom: 40 },
+    center:         { flex: 1, alignItems: 'center', justifyContent: 'center', padding: spacing.xxxl, gap: spacing.lg, backgroundColor: colors.background },
+    hero:           { gap: spacing.xs, paddingTop: spacing.md },
+    eyebrow:        { color: colors.primary, fontWeight: '600', textTransform: 'uppercase', letterSpacing: 1, fontSize: 12 },
     title:          { ...typography.display2, color: colors.text },
-    cycleBanner:    { backgroundColor: colors.surfaceAlt, borderRadius: 12, padding: 14, borderLeftWidth: 4, borderLeftColor: colors.warning },
+    cycleBanner:    { backgroundColor: colors.surfaceAlt, borderRadius: radius.md, padding: spacing.lg, borderLeftWidth: 4, borderLeftColor: colors.warning },
     cycleText:      { color: colors.text, fontSize: 14, fontWeight: '600' },
-    scoreRow:       { flexDirection: 'row', gap: 12 },
-    scoreCard:      { flex: 1, backgroundColor: colors.surface, borderRadius: 16, padding: 16, alignItems: 'center', gap: 4, ...cardShadow },
-    scoreNum:       { fontSize: 36, fontWeight: '900' },
+    scoreRow:       { flexDirection: 'row', gap: spacing.md },
+    scoreCard:      { flex: 1, backgroundColor: colors.surface, borderRadius: radius.lg, padding: spacing.lg, alignItems: 'center', gap: spacing.xs, ...cardShadow, borderWidth: 1, borderColor: colors.border },
+    scoreNum:       { fontSize: 36, fontWeight: '600' },
     scoreLabel:     { fontSize: 12, color: colors.textMuted, fontWeight: '600', textTransform: 'uppercase', letterSpacing: 0.5 },
-    card:           { backgroundColor: colors.surface, borderRadius: 20, padding: 18, gap: 12, ...cardShadow },
-    cardTitle:      { fontSize: 16, fontWeight: '800', color: colors.text },
+    card:           { backgroundColor: colors.surface, borderRadius: radius.xl, padding: spacing.lg, gap: spacing.md, ...cardShadow, borderWidth: 1, borderColor: colors.border },
+    cardTitle:      { fontSize: 16, fontWeight: '600', color: colors.text },
     aiHeaderRow:    { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-    refreshLink:    { color: colors.primary, fontWeight: '700', fontSize: 13 },
+    refreshLink:    { color: colors.primary, fontWeight: '600', fontSize: 13 },
     refreshLinkDisabled: { opacity: 0.5 },
     muted:          { color: colors.textMuted, fontSize: 13 },
     insightItem:    { fontSize: 14, color: colors.text, lineHeight: 20 },
-    disclaimer:     { color: colors.textMuted, fontSize: 12, lineHeight: 16, marginTop: 4 },
-    curveContainer: { flexDirection: 'row', alignItems: 'flex-end', height: 130, gap: 8, paddingTop: 10 },
-    barWrapper:     { flex: 1, alignItems: 'center', gap: 6 },
-    bar:            { width: '100%', borderRadius: 6 },
+    disclaimer:     { color: colors.textMuted, fontSize: 12, lineHeight: 16, marginTop: spacing.xs },
+    curveContainer: { flexDirection: 'row', alignItems: 'flex-end', height: 130, gap: spacing.sm, paddingTop: spacing.md },
+    barWrapper:     { flex: 1, alignItems: 'center', gap: spacing.sm },
+    bar:            { width: '100%', borderRadius: radius.sm },
     barLabel:       { fontSize: 10, color: colors.textMuted, textAlign: 'center' },
-    scheduleItem:   { fontSize: 14, color: colors.text, paddingVertical: 4, borderBottomWidth: 1, borderBottomColor: colors.border },
-    hobbyItem:      { fontSize: 14, color: colors.text, paddingVertical: 2 },
+    scheduleItem:   { fontSize: 14, color: colors.text, paddingVertical: spacing.xs, borderBottomWidth: 1, borderBottomColor: colors.border },
+    hobbyItem:      { fontSize: 14, color: colors.text, paddingVertical: spacing.xxs },
     connectEmoji:   { fontSize: 56 },
-    connectTitle:   { fontSize: 24, fontWeight: '900', color: colors.text, textAlign: 'center' },
+    connectTitle:   { fontSize: 24, fontWeight: '600', color: colors.text, textAlign: 'center' },
     connectSub:     { fontSize: 15, color: colors.textMuted, textAlign: 'center', lineHeight: 22 },
-    connectBtn:     { backgroundColor: colors.primary, borderRadius: 14, paddingHorizontal: 28, paddingVertical: 14 },
-    connectBtnText: { color: colors.onPrimary, fontWeight: '800', fontSize: 16 },
+    connectBtn:     { backgroundColor: colors.primary, borderRadius: radius.md, paddingHorizontal: spacing.xxxl, paddingVertical: spacing.lg },
+    connectBtnText: { color: colors.onPrimary, fontWeight: '600', fontSize: 16 },
     errorText:      { fontSize: 16, color: colors.danger, textAlign: 'center' },
-    section:        { backgroundColor: colors.surface, borderRadius: 24, padding: 18, gap: 16, ...cardShadow },
-    sectionTitle:   { fontSize: 20, fontWeight: '800', color: colors.text },
-    grid:           { flexDirection: 'row', flexWrap: 'wrap', gap: 12 },
-    macroRow:       { flexDirection: 'row', gap: 12 },
-    modifierRow:    { flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: 4 },
-    modifierTag:    { backgroundColor: colors.surfaceAlt, borderRadius: 8, paddingHorizontal: 10, paddingVertical: 4, fontSize: 12, color: colors.text, fontWeight: '600', overflow: 'hidden' },
+    section:        { backgroundColor: colors.surface, borderRadius: radius.xl, padding: spacing.lg, gap: spacing.lg, ...cardShadow, borderWidth: 1, borderColor: colors.border },
+    sectionTitle:   { fontSize: 20, fontWeight: '600', color: colors.text },
+    grid:           { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.md },
+    macroRow:       { flexDirection: 'row', gap: spacing.md },
+    modifierRow:    { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm, marginTop: spacing.xs },
+    modifierTag:    { backgroundColor: colors.surfaceAlt, borderRadius: radius.sm, paddingHorizontal: spacing.md, paddingVertical: spacing.xs, fontSize: 12, color: colors.text, fontWeight: '600', overflow: 'hidden' },
   });

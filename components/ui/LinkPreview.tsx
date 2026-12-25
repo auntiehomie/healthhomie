@@ -12,6 +12,7 @@ import {
 import { useTheme } from "@/lib/theme/ThemeContext";
 import type { ThemeColors } from "@/lib/theme/tokens";
 
+import { radius, spacing } from '@/lib/theme/tokens';
 interface LinkPreviewProps {
   url: string;
   style?: ViewProps["style"];
@@ -134,37 +135,37 @@ const createStyles = (colors: ThemeColors) =>
     container: {
       flexDirection: "row",
       backgroundColor: colors.surface,
-      borderRadius: 12,
+      borderRadius: radius.md,
       borderWidth: 1,
       borderColor: colors.border,
       overflow: "hidden",
-      marginVertical: 8,
+      marginVertical: spacing.sm,
     },
     loading: {
-      padding: 16,
+      padding: spacing.lg,
       alignItems: "center",
     },
     image: {
       width: 80,
       height: 80,
-      borderRadius: 12,
+      borderRadius: radius.md,
     },
     content: {
       flex: 1,
-      padding: 12,
+      padding: spacing.md,
       justifyContent: "center",
-      gap: 4,
+      gap: spacing.xs,
     },
     siteName: {
       fontSize: 11,
-      fontWeight: "700",
+      fontWeight: '600',
       color: colors.primary,
       textTransform: "uppercase",
       letterSpacing: 0.5,
     },
     title: {
       fontSize: 14,
-      fontWeight: "700",
+      fontWeight: '600',
       color: colors.text,
       lineHeight: 20,
     },

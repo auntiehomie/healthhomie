@@ -1,12 +1,12 @@
 import type { ViewStyle } from 'react-native';
 
-/** Subtle card elevation - low-opacity shadow on iOS/web, `elevation` on Android. Kept as one
- * shared constant (not per-theme) since card surfaces are always lighter than the page
- * background in both themes, so a soft dark shadow reads as lift either way. */
+/** Quiet card elevation: a very soft, wide shadow on iOS/web and minimal `elevation` on Android.
+ * Cards mostly separate from the page through their surface color and a hairline border, so the
+ * shadow is only a hint of depth rather than a lifted, floating look. */
 export const cardShadow: ViewStyle = {
   shadowColor: '#000000',
-  shadowOffset: { width: 0, height: 2 },
-  shadowOpacity: 0.12,
-  shadowRadius: 8,
-  elevation: 3,
+  shadowOffset: { width: 0, height: 1 },
+  shadowOpacity: 0.05,
+  shadowRadius: 10,
+  elevation: 1,
 };

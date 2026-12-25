@@ -5,6 +5,7 @@ import { applyUpdate, registerServiceWorker, useUpdateAvailable } from '@/lib/se
 import { useTheme } from '@/lib/theme/ThemeContext';
 import type { ThemeColors } from '@/lib/theme/tokens';
 
+import { radius, spacing } from '@/lib/theme/tokens';
 export function UpdateBanner() {
   const { colors } = useTheme();
   const styles = useMemo(() => createStyles(colors), [colors]);
@@ -37,12 +38,12 @@ const createStyles = (colors: ThemeColors) =>
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'space-between',
-      gap: 12,
-      paddingVertical: 10,
-      paddingHorizontal: 16,
+      gap: spacing.md,
+      paddingVertical: spacing.md,
+      paddingHorizontal: spacing.lg,
       backgroundColor: colors.primary,
     },
-    text: { color: colors.onPrimary, fontWeight: '700', flex: 1 },
-    button: { backgroundColor: colors.onPrimary, borderRadius: 10, paddingVertical: 6, paddingHorizontal: 14 },
-    buttonText: { color: colors.primary, fontWeight: '800' },
+    text: { color: colors.onPrimary, fontWeight: '600', flex: 1 },
+    button: { backgroundColor: colors.onPrimary, borderRadius: radius.sm, paddingVertical: spacing.sm, paddingHorizontal: spacing.lg },
+    buttonText: { color: colors.primary, fontWeight: '600' },
   });
