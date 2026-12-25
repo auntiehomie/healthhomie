@@ -101,7 +101,8 @@ function AppShell() {
       response: Notifications.NotificationResponse | null,
     ) => {
       if (
-        response?.notification.request.content.data.kind === "mealtime-reminder"
+        response?.notification.request.content.data?.kind ===
+        "mealtime-reminder"
       ) {
         router.push("/(tabs)/journal");
         void Notifications.clearLastNotificationResponseAsync().catch(
