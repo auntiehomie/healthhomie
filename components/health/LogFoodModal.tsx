@@ -12,6 +12,7 @@ import { typography } from '@/lib/theme/typography';
 import { hapticImpact } from '@/lib/utils/haptics';
 import type { FoodItem } from '@/types/healthhomie';
 
+import { radius, spacing } from '@/lib/theme/tokens';
 const GRAMS_PER_OUNCE = 28.3495;
 const ML_PER_FL_OZ = 29.5735;
 type MassUnit = 'g' | 'oz';
@@ -126,7 +127,7 @@ export function LogFoodModal({
   return (
     <Modal visible transparent animationType="slide" onRequestClose={onClose}>
       <View style={styles.backdrop}>
-        <View style={[styles.sheet, { paddingBottom: 24 + insets.bottom }]}>
+        <View style={[styles.sheet, { paddingBottom: spacing.xxl + insets.bottom }]}>
           <View style={styles.titleRow}>
             <Text style={[styles.title, styles.titleText]}>{foodDisplayName(food)}</Text>
             <Pressable accessibilityLabel={favorite ? 'Remove from quick add' : 'Save for quick add'} onPress={toggleFavorite} style={styles.favoriteButton}>
@@ -252,38 +253,38 @@ function round1(value: number): number {
 const createStyles = (colors: ThemeColors) =>
   StyleSheet.create({
     backdrop: { flex: 1, backgroundColor: 'rgba(0,0,0,0.5)', justifyContent: 'flex-end' },
-    sheet: { backgroundColor: colors.background, borderTopLeftRadius: 28, borderTopRightRadius: 28, padding: 24, gap: 16 },
+    sheet: { backgroundColor: colors.background, borderTopLeftRadius: 28, borderTopRightRadius: 28, padding: spacing.xxl, gap: spacing.lg },
     title: { ...typography.title2, color: colors.text },
-    titleRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+    titleRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
     titleText: { flex: 1 },
-    favoriteButton: { padding: 4 },
+    favoriteButton: { padding: spacing.xs },
     favoriteIcon: { fontSize: 40, color: colors.primary },
     subtitle: { ...typography.bodyMedium, color: colors.textMuted },
-    modeToggle: { flexDirection: 'row', backgroundColor: colors.chipBackground, borderRadius: 999, padding: 4, gap: 4, alignSelf: 'flex-start' },
-    modeChip: { paddingHorizontal: 14, paddingVertical: 8, borderRadius: 999 },
-    modeChipActive: { backgroundColor: colors.primary },
-    modeChipText: { color: colors.chipText, fontWeight: '700', fontSize: 13 },
-    modeChipTextActive: { color: colors.onPrimary },
-    amountRow: { flexDirection: 'row', gap: 12, alignItems: 'center' },
-    amountInput: { flex: 1, backgroundColor: colors.surface, borderRadius: 16, padding: 14, fontSize: 20, fontWeight: '700', color: colors.text },
+    modeToggle: { flexDirection: 'row', backgroundColor: colors.chipBackground, borderRadius: radius.pill, padding: spacing.xs, gap: spacing.xs, alignSelf: 'flex-start' },
+    modeChip: { paddingHorizontal: spacing.lg, paddingVertical: spacing.sm, borderRadius: radius.pill },
+    modeChipActive: { backgroundColor: colors.accentSoft },
+    modeChipText: { color: colors.chipText, fontWeight: '600', fontSize: 13 },
+    modeChipTextActive: { color: colors.accentText },
+    amountRow: { flexDirection: 'row', gap: spacing.md, alignItems: 'center' },
+    amountInput: { flex: 1, backgroundColor: colors.surface, borderRadius: radius.lg, padding: spacing.lg, fontSize: 20, fontWeight: '600', color: colors.text },
     amountInputInvalid: { borderWidth: 2, borderColor: colors.danger },
-    unitToggle: { flexDirection: 'row', backgroundColor: colors.chipBackground, borderRadius: 999, padding: 4, gap: 4 },
-    unitChip: { paddingHorizontal: 16, paddingVertical: 10, borderRadius: 999 },
-    unitChipActive: { backgroundColor: colors.primary },
-    unitChipText: { color: colors.chipText, fontWeight: '700' },
-    unitChipTextActive: { color: colors.onPrimary },
-    unitLabel: { color: colors.textMuted, fontWeight: '700' },
+    unitToggle: { flexDirection: 'row', backgroundColor: colors.chipBackground, borderRadius: radius.pill, padding: spacing.xs, gap: spacing.xs },
+    unitChip: { paddingHorizontal: spacing.lg, paddingVertical: spacing.md, borderRadius: radius.pill },
+    unitChipActive: { backgroundColor: colors.accentSoft },
+    unitChipText: { color: colors.chipText, fontWeight: '600' },
+    unitChipTextActive: { color: colors.accentText },
+    unitLabel: { color: colors.textMuted, fontWeight: '600' },
     servingsHint: { color: colors.textMuted, fontSize: 13 },
     error: { color: colors.danger, fontWeight: '600' },
-    macroGrid: { flexDirection: 'row', gap: 10 },
-    macroStat: { flex: 1, backgroundColor: colors.surfaceAlt, borderRadius: 16, padding: 12, alignItems: 'center', gap: 4 },
-    macroValue: { fontSize: 18, fontWeight: '800', color: colors.text },
+    macroGrid: { flexDirection: 'row', gap: spacing.md },
+    macroStat: { flex: 1, backgroundColor: colors.surfaceAlt, borderRadius: radius.lg, padding: spacing.md, alignItems: 'center', gap: spacing.xs },
+    macroValue: { fontSize: 18, fontWeight: '600', color: colors.text },
     macroLabel: { fontSize: 12, color: colors.textMuted },
-    actionRow: { flexDirection: 'row', gap: 12 },
-    button: { flex: 1, borderRadius: 16, paddingVertical: 14, alignItems: 'center' },
+    actionRow: { flexDirection: 'row', gap: spacing.md },
+    button: { flex: 1, borderRadius: radius.lg, paddingVertical: spacing.lg, alignItems: 'center' },
     cancelButton: { backgroundColor: colors.chipBackground },
-    cancelButtonText: { color: colors.chipText, fontWeight: '800' },
+    cancelButtonText: { color: colors.chipText, fontWeight: '600' },
     confirmButton: { backgroundColor: colors.primary },
     buttonDisabled: { opacity: 0.5 },
-    confirmButtonText: { color: colors.onPrimary, fontWeight: '800' },
+    confirmButtonText: { color: colors.onPrimary, fontWeight: '600' },
   });

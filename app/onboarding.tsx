@@ -16,6 +16,7 @@ import { useTheme } from '@/lib/theme/ThemeContext';
 import type { ThemeColors } from '@/lib/theme/tokens';
 import { typography } from '@/lib/theme/typography';
 
+import { radius, spacing } from '@/lib/theme/tokens';
 const SLIDES = [
   {
     emoji: '☀️',
@@ -131,17 +132,17 @@ export default function OnboardingScreen() {
 const createStyles = (colors: ThemeColors) =>
   StyleSheet.create({
     wrapper: { flex: 1, backgroundColor: colors.background },
-    skip: { position: 'absolute', right: 20, zIndex: 1, padding: 8 },
-    skipText: { color: colors.textMuted, fontWeight: '700', fontSize: 15 },
+    skip: { position: 'absolute', right: 20, zIndex: 1, padding: spacing.sm },
+    skipText: { color: colors.textMuted, fontWeight: '600', fontSize: 15 },
     pager: { flex: 1 },
-    slide: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 32, gap: 16 },
+    slide: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: spacing.xxxl, gap: spacing.lg },
     emoji: { fontSize: 64 },
     title: { ...typography.title1, color: colors.text, textAlign: 'center' },
     body: { fontSize: 16, color: colors.textMuted, textAlign: 'center', lineHeight: 24 },
-    footer: { padding: 24, gap: 20, alignItems: 'center' },
-    dots: { flexDirection: 'row', gap: 8 },
+    footer: { padding: spacing.xxl, gap: spacing.xl, alignItems: 'center' },
+    dots: { flexDirection: 'row', gap: spacing.sm },
     dot: { width: 8, height: 8, borderRadius: 4, backgroundColor: colors.chipBackground },
-    dotActive: { backgroundColor: colors.primary, width: 20 },
-    nextBtn: { backgroundColor: colors.primary, borderRadius: 16, paddingVertical: 16, paddingHorizontal: 48, alignItems: 'center', alignSelf: 'stretch' },
-    nextBtnText: { color: colors.onPrimary, fontWeight: '800', fontSize: 16 },
+    dotActive: { backgroundColor: colors.accentSoft, width: 20 },
+    nextBtn: { backgroundColor: colors.primary, borderRadius: radius.lg, paddingVertical: spacing.lg, paddingHorizontal: 48, alignItems: 'center', alignSelf: 'stretch' },
+    nextBtnText: { color: colors.onPrimary, fontWeight: '600', fontSize: 16 },
   });

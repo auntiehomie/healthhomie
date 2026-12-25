@@ -7,6 +7,7 @@ import { readTodayHealthSnapshot, requestHealthPermissions, writeNutritionTotals
 import { GARMIN_SYNC_CAPABILITIES } from '@/lib/services/garminAdapter';
 import { useTheme } from '@/lib/theme/ThemeContext';
 
+import { spacing } from '@/lib/theme/tokens';
 export function HealthSyncControls() {
   const { colors } = useTheme();
   const lock = useRef(false);
@@ -32,7 +33,7 @@ export function HealthSyncControls() {
     } catch (error) { setStatus(error instanceof Error ? error.message : 'Health sync failed.'); }
     finally { lock.current = false; setBusy(false); }
   }
-  return <View style={{ gap: 10 }}>
+  return <View style={{ gap: spacing.md }}>
     <Text style={{ color: colors.text }}>Manual sync groundwork</Text>
     <Text style={{ color: colors.textMuted }}>Reads today’s steps, active energy, and weight on this iPhone. Export sends journal calories, protein, carbohydrates, and fat to Apple Health only when you choose. No background sync, sleep/workout import, or cloud upload yet.</Text>
     {Platform.OS === 'ios' ? <>

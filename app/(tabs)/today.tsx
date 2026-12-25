@@ -26,7 +26,7 @@ import { typography } from '@/lib/theme/typography';
 import { cardShadow } from '@/lib/theme/shadow';
 import type { DailyNutritionSummary, FoodItem, HealthSnapshot, MealEntry, WeightLog } from '@/types/healthhomie';
 
-const FAT_COLOR = '#e2725a';
+import { radius, spacing } from '@/lib/theme/tokens';
 
 export default function TodayScreen() {
   const { colors } = useTheme();
@@ -266,9 +266,9 @@ export default function TodayScreen() {
       <View style={styles.section}>
         <Text style={styles.sectionTitle}>Macros</Text>
         <View style={styles.macroRow}>
-          <MacroRing label="Protein" actual={summary.proteinG} target={goal.proteinTargetG} color={colors.primary} />
-          <MacroRing label="Carbs" actual={summary.carbsG} target={goal.carbsG} color={colors.warning} />
-          <MacroRing label="Fat" actual={summary.fatG} target={goal.fatG} color={FAT_COLOR} />
+          <MacroRing label="Protein" actual={summary.proteinG} target={goal.proteinTargetG} color={colors.chart.protein} />
+          <MacroRing label="Carbs" actual={summary.carbsG} target={goal.carbsG} color={colors.chart.carbs} />
+          <MacroRing label="Fat" actual={summary.fatG} target={goal.fatG} color={colors.chart.fat} />
         </View>
       </View>
 
@@ -301,57 +301,57 @@ export default function TodayScreen() {
 const createStyles = (colors: ThemeColors) =>
   StyleSheet.create({
     fill: { flex: 1 },
-    container: { padding: 20, gap: 20, backgroundColor: colors.background },
-    hero: { gap: 8, paddingTop: 10 },
-    eyebrow: { color: colors.primary, fontWeight: '800', textTransform: 'uppercase', letterSpacing: 1 },
+    container: { padding: spacing.xl, gap: spacing.xl, backgroundColor: colors.background },
+    hero: { gap: spacing.sm, paddingTop: spacing.md },
+    eyebrow: { color: colors.primary, fontWeight: '600', textTransform: 'uppercase', letterSpacing: 1 },
     title: { ...typography.display1, color: colors.text },
     subtitle: { ...typography.bodyMedium, color: colors.textMuted },
-    grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 12 },
-    section: { backgroundColor: colors.surface, borderRadius: 24, padding: 18, gap: 16 },
-    sectionTitle: { fontSize: 20, fontWeight: '800', color: colors.text },
-    macroRow: { flexDirection: 'row', gap: 12 },
+    grid: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.md },
+    section: { backgroundColor: colors.surface, borderRadius: radius.xl, padding: spacing.lg, gap: spacing.lg },
+    sectionTitle: { fontSize: 20, fontWeight: '600', color: colors.text },
+    macroRow: { flexDirection: 'row', gap: spacing.md },
     empty: { color: colors.textMuted, fontStyle: 'italic' },
     // Oura reconnection banner
-    ouraWarning: { backgroundColor: colors.warning + '1A', borderRadius: 20, padding: 16, borderWidth: 1, borderColor: colors.warning, gap: 6 },
-    ouraWarningTitle: { color: colors.warning, fontWeight: '800', fontSize: 16 },
+    ouraWarning: { backgroundColor: colors.warning + '1A', borderRadius: radius.xl, padding: spacing.lg, borderWidth: 1, borderColor: colors.warning, gap: spacing.sm },
+    ouraWarningTitle: { color: colors.warning, fontWeight: '600', fontSize: 16 },
     ouraWarningText: { color: colors.textMuted, lineHeight: 20 },
-    ouraWarningAction: { color: colors.primary, fontWeight: '800', marginTop: 4 },
+    ouraWarningAction: { color: colors.primary, fontWeight: '600', marginTop: spacing.xs },
     // Weight card
     weightCard: {
       backgroundColor: colors.surface,
-      borderRadius: 20,
-      padding: 18,
-      gap: 12,
-      ...cardShadow,
+      borderRadius: radius.xl,
+      padding: spacing.lg,
+      gap: spacing.md,
+      ...cardShadow, borderWidth: 1, borderColor: colors.border,
     },
-    weightValueRow: { flexDirection: 'row', alignItems: 'baseline', gap: 8 },
-    weightValue: { fontSize: 28, fontWeight: '900', color: colors.text },
+    weightValueRow: { flexDirection: 'row', alignItems: 'baseline', gap: spacing.sm },
+    weightValue: { fontSize: 28, fontWeight: '600', color: colors.text },
     weightDate: { color: colors.textMuted, fontSize: 13 },
-    weightInputRow: { flexDirection: 'row', gap: 8, alignItems: 'center' },
+    weightInputRow: { flexDirection: 'row', gap: spacing.sm, alignItems: 'center' },
     weightInput: {
       flex: 1,
       backgroundColor: colors.surfaceAlt,
-      borderRadius: 14,
-      padding: 12,
+      borderRadius: radius.md,
+      padding: spacing.md,
       fontSize: 16,
       color: colors.text,
     },
-    unitToggleRow: { flexDirection: 'row', backgroundColor: colors.surfaceAlt, borderRadius: 12, overflow: 'hidden' },
-    unitToggleBtn: { paddingHorizontal: 10, paddingVertical: 12 },
-    unitToggleBtnActive: { backgroundColor: colors.primary },
-    unitToggleText: { color: colors.textMuted, fontWeight: '700', fontSize: 13 },
-    unitToggleTextActive: { color: colors.onPrimary },
+    unitToggleRow: { flexDirection: 'row', backgroundColor: colors.surfaceAlt, borderRadius: radius.md, overflow: 'hidden' },
+    unitToggleBtn: { paddingHorizontal: spacing.md, paddingVertical: spacing.md },
+    unitToggleBtnActive: { backgroundColor: colors.accentSoft },
+    unitToggleText: { color: colors.textMuted, fontWeight: '600', fontSize: 13 },
+    unitToggleTextActive: { color: colors.accentText },
     weightSaveBtn: {
       backgroundColor: colors.primary,
-      borderRadius: 14,
-      paddingHorizontal: 20,
-      paddingVertical: 12,
+      borderRadius: radius.md,
+      paddingHorizontal: spacing.xl,
+      paddingVertical: spacing.md,
     },
-    weightSaveBtnText: { color: colors.onPrimary, fontWeight: '800' },
+    weightSaveBtnText: { color: colors.onPrimary, fontWeight: '600' },
     // Food entries
-    entryRow: { backgroundColor: colors.surfaceAlt, borderRadius: 16, padding: 14, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 },
-    entryDetails: { flex: 1, gap: 2 },
-    entryName: { color: colors.text, fontSize: 15, fontWeight: '800' },
+    entryRow: { backgroundColor: colors.surfaceAlt, borderRadius: radius.lg, padding: spacing.lg, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: spacing.md },
+    entryDetails: { flex: 1, gap: spacing.xxs },
+    entryName: { color: colors.text, fontSize: 15, fontWeight: '600' },
     entryMeta: { color: colors.textMuted, fontSize: 12, textTransform: 'capitalize' },
-    entryKcal: { color: colors.primary, fontWeight: '800' },
+    entryKcal: { color: colors.primary, fontWeight: '600' },
   })

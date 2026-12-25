@@ -7,6 +7,7 @@ import { useTheme } from "@/lib/theme/ThemeContext";
 import type { ThemeColors } from "@/lib/theme/tokens";
 import { typography } from "@/lib/theme/typography";
 
+import { radius, spacing } from '@/lib/theme/tokens';
 export default function LoginScreen({
   initialMode = "login",
 }: {
@@ -118,8 +119,8 @@ const createStyles = (colors: ThemeColors) =>
   StyleSheet.create({
     container: {
       flexGrow: 1,
-      padding: 24,
-      gap: 14,
+      padding: spacing.xxl,
+      gap: spacing.lg,
       backgroundColor: colors.background,
       justifyContent: "center",
     },
@@ -128,29 +129,29 @@ const createStyles = (colors: ThemeColors) =>
       ...typography.bodyMedium,
       color: colors.textMuted,
       textAlign: "center",
-      marginBottom: 12,
+      marginBottom: spacing.md,
     },
     input: {
       backgroundColor: colors.surface,
-      borderRadius: 16,
-      padding: 14,
+      borderRadius: radius.lg,
+      padding: spacing.lg,
       fontSize: 16,
       color: colors.text,
     },
     error: { color: colors.danger, fontWeight: "600", textAlign: "center" },
     button: {
       backgroundColor: colors.primary,
-      borderRadius: 16,
-      padding: 16,
+      borderRadius: radius.lg,
+      padding: spacing.lg,
       alignItems: "center",
-      marginTop: 8,
+      marginTop: spacing.sm,
     },
     buttonDisabled: { opacity: 0.6 },
-    buttonText: { color: colors.onPrimary, fontWeight: "800", fontSize: 16 },
+    buttonText: { color: colors.onPrimary, fontWeight: '600', fontSize: 16 },
     switchText: {
       color: colors.primary,
-      fontWeight: "700",
+      fontWeight: '600',
       textAlign: "center",
-      marginTop: 12,
+      marginTop: spacing.md,
     },
   });

@@ -7,6 +7,7 @@ import { loadMealReminderPreferences } from '@/lib/services/mealtimeReminders';
 import { useTheme } from '@/lib/theme/ThemeContext';
 import type { MealEntry } from '@/types/healthhomie';
 
+import { radius, spacing } from '@/lib/theme/tokens';
 export function MealtimeNudge({ entries }: { entries: MealEntry[] }) {
   const { colors } = useTheme();
   const [prefs, setPrefs] = useState<MealReminderPreferences>(DEFAULT_MEAL_REMINDERS);
@@ -28,8 +29,8 @@ export function MealtimeNudge({ entries }: { entries: MealEntry[] }) {
   });
   if (!meal) return null;
   const nudge = mealtimeSuggestion(meal, entries, now);
-  return <View style={{ gap: 6, padding: 14, borderRadius: 16, backgroundColor: colors.surface }}>
-    <Text style={{ color: colors.text, fontWeight: '700' }}>Time to log {meal}?</Text>
+  return <View style={{ gap: spacing.sm, padding: spacing.lg, borderRadius: radius.lg, backgroundColor: colors.surface }}>
+    <Text style={{ color: colors.text, fontWeight: '600' }}>Time to log {meal}?</Text>
     <Text style={{ color: colors.textMuted }}>{nudge.evidenceTag}</Text>
     <Text style={{ color: colors.text }}>{nudge.action}</Text>
   </View>;

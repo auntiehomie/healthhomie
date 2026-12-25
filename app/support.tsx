@@ -1,19 +1,20 @@
 import { Linking, ScrollView, Text } from "react-native";
 import { router } from "expo-router";
 import { useTheme } from "@/lib/theme/ThemeContext";
+import { spacing } from '@/lib/theme/tokens';
 export default function Support() {
   const { colors } = useTheme();
   return (
     <ScrollView
       contentContainerStyle={{
         flexGrow: 1,
-        padding: 24,
-        gap: 20,
+        padding: spacing.xxl,
+        gap: spacing.xl,
         justifyContent: "center",
         backgroundColor: colors.background,
       }}
     >
-      <Text style={{ color: colors.text, fontSize: 28, fontWeight: "800" }}>
+      <Text style={{ color: colors.text, fontSize: 28, fontWeight: '600' }}>
         Account support
       </Text>
       <Text style={{ color: colors.text }}>

@@ -8,6 +8,7 @@ import type { ThemeColors } from '@/lib/theme/tokens';
 import { typography } from '@/lib/theme/typography';
 import type { FoodItem } from '@/types/healthhomie';
 
+import { radius, spacing } from '@/lib/theme/tokens';
 /** Camera + barcode lookup (Open Food Facts, falling back to USDA's branded database). Calls onFound once per distinct barcode; a miss or error un-blocks that barcode so the same one can be retried. */
 export function BarcodeScanner({ onFound }: { onFound: (food: FoodItem) => void }) {
   const { colors } = useTheme();
@@ -93,16 +94,16 @@ export function BarcodeScanner({ onFound }: { onFound: (food: FoodItem) => void 
 
 const createStyles = (colors: ThemeColors) =>
   StyleSheet.create({
-    container: { gap: 12 },
+    container: { gap: spacing.md },
     // A plain (non-flex) wrapper with a real height: CameraView's own web implementation sets
     // flex-basis:0 on its root View, which — per CSS flexbox rules for a column container —
     // makes the browser ignore any `height` passed via CameraView's own `style` prop. Giving
     // the height to this ordinary wrapper instead, and letting CameraView absolutely-fill it,
     // sidesteps that fight entirely.
-    cameraWrapper: { height: 340, borderRadius: 24, overflow: 'hidden', position: 'relative' },
+    cameraWrapper: { height: 340, borderRadius: radius.xl, overflow: 'hidden', position: 'relative' },
     subtitle: { ...typography.bodyMedium, color: colors.textMuted },
     error: { color: colors.danger, fontWeight: '600' },
-    button: { backgroundColor: colors.primary, padding: 16, borderRadius: 16, alignItems: 'center' },
-    buttonText: { color: colors.onPrimary, fontWeight: '800' },
-    status: { color: colors.text, lineHeight: 20, backgroundColor: colors.surface, padding: 14, borderRadius: 16 },
+    button: { backgroundColor: colors.primary, padding: spacing.lg, borderRadius: radius.lg, alignItems: 'center' },
+    buttonText: { color: colors.onPrimary, fontWeight: '600' },
+    status: { color: colors.text, lineHeight: 20, backgroundColor: colors.surface, padding: spacing.lg, borderRadius: radius.lg },
   });

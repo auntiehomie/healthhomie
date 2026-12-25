@@ -21,6 +21,7 @@ import type { Mood } from '@/types/healthhomie';
 import { typography } from '@/lib/theme/typography';
 import { cardShadow } from '@/lib/theme/shadow';
 
+import { radius, spacing } from '@/lib/theme/tokens';
 // ── Types ──────────────────────────────────────────────────────────────────────
 type MoodLog = Partial<Record<DayPeriod, Mood>>;
 type MoodMessages = Partial<Record<DayPeriod, string>>;
@@ -305,7 +306,7 @@ export function ProductivityPage() {
 
   if (!loaded) return (
     <View style={[styles.container, styles.fill]}>
-      <Skeleton style={{ height: 32, width: '55%', marginBottom: 4 }} />
+      <Skeleton style={{ height: 32, width: '55%', marginBottom: spacing.xs }} />
       {[0, 1, 2].map((i) => (
         <View key={i} style={styles.card}>
           <Skeleton style={{ height: 16, width: '40%' }} />
@@ -510,42 +511,42 @@ export function ProductivityPage() {
 const createStyles = (colors: ThemeColors) =>
   StyleSheet.create({
     fill:         { flex: 1 },
-    container:    { padding: 20, gap: 16, backgroundColor: colors.background, paddingBottom: 40 },
-    hero:         { gap: 4, paddingTop: 10 },
+    container:    { padding: spacing.xl, gap: spacing.lg, backgroundColor: colors.background, paddingBottom: 40 },
+    hero:         { gap: spacing.xs, paddingTop: spacing.md },
     title:        { ...typography.display2, color: colors.text },
-    affBox:       { backgroundColor: colors.primary, borderRadius: 16, padding: 18, gap: 6 },
-    affText:      { color: colors.onPrimary, fontSize: 16, fontWeight: '600', lineHeight: 22 },
-    affAuthor:    { color: colors.onPrimary, opacity: 0.85, fontSize: 13, fontWeight: '700' },
-    affHint:      { color: colors.onPrimary, opacity: 0.7, fontSize: 11 },
-    card:         { backgroundColor: colors.surface, borderRadius: 20, padding: 18, gap: 12, ...cardShadow },
-    cardTitle:    { fontSize: 16, fontWeight: '800', color: colors.text },
-    moodRow:      { flexDirection: 'row', gap: 10, flexWrap: 'wrap' },
-    moodBtn:      { width: 52, height: 52, borderRadius: 26, backgroundColor: colors.background, alignItems: 'center', justifyContent: 'center', borderWidth: 2, borderColor: colors.border },
+    affBox:       { backgroundColor: colors.accentSoft, borderRadius: radius.lg, padding: spacing.lg, gap: spacing.sm },
+    affText:      { color: colors.text, fontSize: 16, fontWeight: '500', lineHeight: 23 },
+    affAuthor:    { color: colors.accentText, fontSize: 13, fontWeight: '600' },
+    affHint:      { color: colors.textMuted, fontSize: 11 },
+    card:         { backgroundColor: colors.surface, borderRadius: radius.xl, padding: spacing.lg, gap: spacing.md, ...cardShadow, borderWidth: 1, borderColor: colors.border },
+    cardTitle:    { fontSize: 16, fontWeight: '600', color: colors.text },
+    moodRow:      { flexDirection: 'row', gap: spacing.md, flexWrap: 'wrap' },
+    moodBtn:      { width: 52, height: 52, borderRadius: 26, backgroundColor: colors.surfaceAlt, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: colors.border },
     moodEmoji:    { fontSize: 24 },
-    moodCollapsed:     { flexDirection: 'row', alignItems: 'center', gap: 12 },
+    moodCollapsed:     { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
     moodCollapsedEmoji:{ fontSize: 32 },
     moodCollapsedText: { flex: 1, color: colors.text, fontSize: 15, lineHeight: 21 },
-    routineCollapsedBody: { flex: 1, gap: 8 },
-    input:        { backgroundColor: colors.background, borderRadius: 10, paddingHorizontal: 14, paddingVertical: 10, color: colors.text, fontSize: 15, borderWidth: 1, borderColor: colors.border },
-    waterRow:     { flexDirection: 'row', gap: 8, flexWrap: 'wrap' },
+    routineCollapsedBody: { flex: 1, gap: spacing.sm },
+    input:        { backgroundColor: colors.background, borderRadius: radius.sm, paddingHorizontal: spacing.lg, paddingVertical: spacing.md, color: colors.text, fontSize: 15, borderWidth: 1, borderColor: colors.border },
+    waterRow:     { flexDirection: 'row', gap: spacing.sm, flexWrap: 'wrap' },
     glass:        { fontSize: 28, opacity: 0.25 },
     glassFilled:  { opacity: 1 },
     muted:        { color: colors.textMuted, fontSize: 13 },
-    routineRow:   { flexDirection: 'row', alignItems: 'center', gap: 10 },
+    routineRow:   { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
     checkbox:     { width: 32, height: 32, alignItems: 'center', justifyContent: 'center' },
     checkboxText: { fontSize: 20 },
     routineText:  { flex: 1, fontSize: 15, color: colors.text },
     routineDone:  { textDecorationLine: 'line-through', color: colors.textMuted },
-    deleteBtn:    { color: colors.textMuted, fontSize: 16, paddingHorizontal: 6 },
-    completedLabel:{ color: colors.textMuted, fontSize: 12, fontWeight: '700', textTransform: 'uppercase', letterSpacing: 0.5, marginTop: 4 },
-    completedHeaderRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 4 },
-    row:          { flexDirection: 'row', gap: 10, alignItems: 'center' },
-    addBtn:       { backgroundColor: colors.primary, borderRadius: 10, paddingHorizontal: 16, paddingVertical: 10 },
+    deleteBtn:    { color: colors.textMuted, fontSize: 16, paddingHorizontal: spacing.sm },
+    completedLabel:{ color: colors.textMuted, fontSize: 12, fontWeight: '600', textTransform: 'uppercase', letterSpacing: 0.5, marginTop: spacing.xs },
+    completedHeaderRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: spacing.xs },
+    row:          { flexDirection: 'row', gap: spacing.md, alignItems: 'center' },
+    addBtn:       { backgroundColor: colors.primary, borderRadius: radius.sm, paddingHorizontal: spacing.lg, paddingVertical: spacing.md },
     addBtnDisabled:{ opacity: 0.5 },
-    addBtnText:   { color: colors.onPrimary, fontWeight: '700', fontSize: 14 },
-    noteInput:    { backgroundColor: colors.background, borderRadius: 10, paddingHorizontal: 14, paddingVertical: 10, color: colors.text, fontSize: 15, borderWidth: 1, borderColor: colors.border, minHeight: 80 },
+    addBtnText:   { color: colors.onPrimary, fontWeight: '600', fontSize: 14 },
+    noteInput:    { backgroundColor: colors.background, borderRadius: radius.sm, paddingHorizontal: spacing.lg, paddingVertical: spacing.md, color: colors.text, fontSize: 15, borderWidth: 1, borderColor: colors.border, minHeight: 80 },
     noteLink:     { color: colors.primary, fontWeight: '600', fontSize: 12, flexShrink: 1 },
-    quickNoteRow: { backgroundColor: colors.background, borderRadius: 10, paddingHorizontal: 14, paddingVertical: 10, borderWidth: 1, borderColor: colors.border },
+    quickNoteRow: { backgroundColor: colors.background, borderRadius: radius.sm, paddingHorizontal: spacing.lg, paddingVertical: spacing.md, borderWidth: 1, borderColor: colors.border },
     quickNoteText:{ color: colors.text, fontSize: 14 },
-    linkPreviewCompact: { marginBottom: 4 },
+    linkPreviewCompact: { marginBottom: spacing.xs },
   });

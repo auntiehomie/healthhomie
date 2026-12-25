@@ -54,13 +54,13 @@ export function summarizeExerciseByDate(
 
 export function exerciseChipColor(type: ExerciseType): string {
   switch (type) {
-    case 'running': return '#ef4444';
-    case 'cycling': return '#f97316';
-    case 'swimming': return '#3b82f6';
-    case 'strength': return '#8b5cf6';
-    case 'yoga': return '#22c55e';
-    case 'sports': return '#eab308';
-    case 'walking': return '#06b6d4';
-    default: return '#6b7280';
+    case 'running': return '#b8675d';
+    case 'cycling': return '#bb8155';
+    case 'swimming': return '#5f7d9e';
+    case 'strength': return '#857598';
+    case 'yoga': return '#5e8466';
+    case 'sports': return '#a88c4a';
+    case 'walking': return '#5f8a8b';
+    default: return '#7a766e';
   }
 }

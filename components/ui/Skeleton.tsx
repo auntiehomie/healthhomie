@@ -4,6 +4,7 @@ import { useTheme } from '@/lib/theme/ThemeContext';
 import type { ThemeColors } from '@/lib/theme/tokens';
 import { cardShadow } from '@/lib/theme/shadow';
 
+import { radius, spacing } from '@/lib/theme/tokens';
 /** A single pulsing placeholder block, for content that hasn't loaded yet. */
 export function Skeleton({ style }: { style?: ViewStyle | ViewStyle[] }) {
   const { colors } = useTheme();
@@ -20,7 +21,7 @@ export function Skeleton({ style }: { style?: ViewStyle | ViewStyle[] }) {
     return () => loop.stop();
   }, [opacity]);
 
-  return <Animated.View style={[{ backgroundColor: colors.surfaceAlt, borderRadius: 6, opacity }, style]} />;
+  return <Animated.View style={[{ backgroundColor: colors.surfaceAlt, borderRadius: radius.sm, opacity }, style]} />;
 }
 
 /** Placeholder shaped like a FoodRow, for search results that are still in flight. */
@@ -40,8 +41,8 @@ export function FoodRowSkeleton() {
 
 const createStyles = (colors: ThemeColors) =>
   StyleSheet.create({
-    row: { backgroundColor: colors.surface, borderRadius: 18, padding: 16, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', ...cardShadow },
-    info: { flex: 1, marginRight: 12, gap: 8 },
+    row: { backgroundColor: colors.surface, borderRadius: radius.lg, padding: spacing.lg, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', ...cardShadow, borderWidth: 1, borderColor: colors.border },
+    info: { flex: 1, marginRight: spacing.md, gap: spacing.sm },
     title: { height: 16, width: '70%' },
     meta: { height: 12, width: '45%' },
     trailing: { height: 14, width: 48 },

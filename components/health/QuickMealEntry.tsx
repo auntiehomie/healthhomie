@@ -8,6 +8,7 @@ import { foodDisplayName } from '@/lib/domain/food';
 import { useTheme } from '@/lib/theme/ThemeContext';
 import type { FoodItem } from '@/types/healthhomie';
 
+import { radius, spacing } from '@/lib/theme/tokens';
 /** Keyboard dictation uses the device's existing voice permission/settings, not a new audio provider. */
 export function QuickMealEntry({ savedFoods, onFound }: { savedFoods: FoodItem[]; onFound: (food: FoodItem) => void }) {
   const { colors } = useTheme();
@@ -33,11 +34,11 @@ export function QuickMealEntry({ savedFoods, onFound }: { savedFoods: FoodItem[]
       if (id === request.current) setBusy(false);
     }
   }
-  return <View style={{ gap: 12 }}>
+  return <View style={{ gap: spacing.md }}>
     <Text style={{ color: colors.text }}>Type a food name or barcode, or tap the microphone on your keyboard to dictate a food name. Review the match and portion before saving.</Text>
     <Text style={{ color: colors.textMuted }}>Voice uses your keyboard’s dictation where available; otherwise type. No camera needed.</Text>
-    <TextInput accessibilityLabel="Quick meal name or barcode" autoFocus maxLength={200} value={query} onChangeText={value => { request.current++; setBusy(false); setQuery(value); setResults([]); setStatus(''); }} onSubmitEditing={search} returnKeyType="search" placeholder="Banana or 0123456789012" placeholderTextColor={colors.textMuted} style={{ color: colors.text, borderColor: colors.border, borderWidth: 1, padding: 14, borderRadius: 12 }} />
-    <Pressable accessibilityLabel="Find quick meal" disabled={busy || !query.trim()} onPress={search} style={{ padding: 14, borderRadius: 12, backgroundColor: colors.primary }}>
+    <TextInput accessibilityLabel="Quick meal name or barcode" autoFocus maxLength={200} value={query} onChangeText={value => { request.current++; setBusy(false); setQuery(value); setResults([]); setStatus(''); }} onSubmitEditing={search} returnKeyType="search" placeholder="Banana or 0123456789012" placeholderTextColor={colors.textMuted} style={{ color: colors.text, borderColor: colors.border, borderWidth: 1, padding: spacing.lg, borderRadius: radius.md }} />
+    <Pressable accessibilityLabel="Find quick meal" disabled={busy || !query.trim()} onPress={search} style={{ padding: spacing.lg, borderRadius: radius.md, backgroundColor: colors.primary }}>
       {busy ? <ActivityIndicator color={colors.onPrimary} /> : <Text style={{ color: colors.onPrimary }}>Find food · review portion</Text>}
     </Pressable>
     {!!status && <Text accessibilityRole="alert" style={{ color: colors.text }}>{status}</Text>}

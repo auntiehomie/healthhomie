@@ -3,6 +3,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import { useTheme } from '@/lib/theme/ThemeContext';
 import type { ThemeColors } from '@/lib/theme/tokens';
 
+import { spacing } from '@/lib/theme/tokens';
 export function MacroRing({ label, actual, target, color }: { label: string; actual: number; target: number; color: string }) {
   const { colors } = useTheme();
   const styles = useMemo(() => createStyles(colors), [colors]);
@@ -20,9 +21,9 @@ export function MacroRing({ label, actual, target, color }: { label: string; act
 
 const createStyles = (colors: ThemeColors) =>
   StyleSheet.create({
-    container: { alignItems: 'center', gap: 6, flex: 1 },
+    container: { alignItems: 'center', gap: spacing.sm, flex: 1 },
     ring: { width: 76, height: 76, borderRadius: 38, borderWidth: 8, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.surface },
-    percent: { fontWeight: '800', color: colors.text },
-    label: { color: colors.text, fontWeight: '700' },
+    percent: { fontWeight: '600', color: colors.text },
+    label: { color: colors.text, fontWeight: '600' },
     value: { color: colors.textMuted, fontSize: 12 },
   });

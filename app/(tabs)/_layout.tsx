@@ -18,15 +18,16 @@ export default function TabLayout() {
   return (
     <Drawer
       screenOptions={{
-        headerStyle: { backgroundColor: colors.surface },
+        headerStyle: { backgroundColor: colors.background },
+        headerShadowVisible: false,
         headerTintColor: colors.text,
-        headerTitleStyle: { fontWeight: '900' },
+        headerTitleStyle: { fontWeight: '600', fontSize: 17 },
         sceneStyle: { backgroundColor: colors.background },
         drawerStyle: { backgroundColor: colors.surface },
-        drawerActiveTintColor: colors.primary,
-        drawerActiveBackgroundColor: colors.surfaceAlt,
-        drawerInactiveTintColor: colors.text,
-        drawerLabelStyle: { fontWeight: '700', fontSize: 15, marginLeft: -8 },
+        drawerActiveTintColor: colors.accentText,
+        drawerActiveBackgroundColor: colors.accentSoft,
+        drawerInactiveTintColor: colors.textMuted,
+        drawerLabelStyle: { fontWeight: '500', fontSize: 15, marginLeft: -8 },
       }}
     >
       {/* ── New: Home (swipeable Productivity + Health) ── */}

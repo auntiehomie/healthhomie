@@ -3,6 +3,7 @@ import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useTheme } from '@/lib/theme/ThemeContext';
 import type { ThemeColors } from '@/lib/theme/tokens';
 
+import { spacing } from '@/lib/theme/tokens';
 export function LegalDocument({ text }: { text: string }) {
   const { colors } = useTheme();
   const styles = useMemo(() => createStyles(colors), [colors]);
@@ -33,14 +34,14 @@ export function LegalDocument({ text }: { text: string }) {
 
 const createStyles = (colors: ThemeColors) =>
   StyleSheet.create({
-    container: { padding: 20, paddingBottom: 48, gap: 4, backgroundColor: colors.background, maxWidth: 720 },
-    h1: { fontSize: 28, fontWeight: '900', color: colors.text, marginBottom: 8 },
-    h2: { fontSize: 20, fontWeight: '800', color: colors.text, marginTop: 16, marginBottom: 4 },
-    h3: { fontSize: 16, fontWeight: '700', color: colors.text, marginTop: 10, marginBottom: 2 },
+    container: { padding: spacing.xl, paddingBottom: 48, gap: spacing.xs, backgroundColor: colors.background, maxWidth: 720 },
+    h1: { fontSize: 28, fontWeight: '600', color: colors.text, marginBottom: spacing.sm },
+    h2: { fontSize: 20, fontWeight: '600', color: colors.text, marginTop: spacing.lg, marginBottom: spacing.xs },
+    h3: { fontSize: 16, fontWeight: '600', color: colors.text, marginTop: spacing.md, marginBottom: spacing.xxs },
     paragraph: { fontSize: 14, lineHeight: 21, color: colors.textMuted },
-    bulletRow: { flexDirection: 'row', gap: 8, paddingLeft: 4 },
+    bulletRow: { flexDirection: 'row', gap: spacing.sm, paddingLeft: spacing.xs },
     bullet: { fontSize: 14, color: colors.primary },
     bulletText: { flex: 1, fontSize: 14, lineHeight: 21, color: colors.textMuted },
-    divider: { height: 1, backgroundColor: colors.border, marginVertical: 16 },
+    divider: { height: 1, backgroundColor: colors.border, marginVertical: spacing.lg },
     spacer: { height: 6 },
   });

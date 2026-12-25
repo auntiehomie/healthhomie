@@ -15,6 +15,7 @@ import { WeeklyReviewModal } from '@/components/home/WeeklyReviewModal';
 import { useTheme } from '@/lib/theme/ThemeContext';
 import type { ThemeColors } from '@/lib/theme/tokens';
 
+import { radius, spacing } from '@/lib/theme/tokens';
 const PAGES = [
   { key: 'productivity', label: 'Productivity' },
   { key: 'health', label: 'Health' },
@@ -72,10 +73,10 @@ export default function HomeScreen() {
 const createStyles = (colors: ThemeColors) =>
   StyleSheet.create({
     wrapper: { flex: 1, backgroundColor: colors.background },
-    switcher: { flexDirection: 'row', gap: 8, padding: 12 },
-    switchBtn: { flex: 1, borderRadius: 999, paddingVertical: 10, alignItems: 'center', backgroundColor: colors.chipBackground },
-    switchBtnActive: { backgroundColor: colors.primary },
-    switchText: { color: colors.chipText, fontWeight: '700' },
-    switchTextActive: { color: colors.onPrimary },
+    switcher: { flexDirection: 'row', gap: spacing.sm, padding: spacing.md },
+    switchBtn: { flex: 1, borderRadius: radius.pill, paddingVertical: spacing.md, alignItems: 'center', backgroundColor: colors.chipBackground },
+    switchBtnActive: { backgroundColor: colors.accentSoft },
+    switchText: { color: colors.chipText, fontWeight: '600' },
+    switchTextActive: { color: colors.accentText },
     pager: { flex: 1 },
   });

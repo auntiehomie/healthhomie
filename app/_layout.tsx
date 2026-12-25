@@ -139,9 +139,10 @@ function AppShell() {
     <>
       <Stack
         screenOptions={{
-          headerStyle: { backgroundColor: colors.surface },
+          headerStyle: { backgroundColor: colors.background },
+          headerShadowVisible: false,
           headerTintColor: colors.text,
-          headerTitleStyle: { fontWeight: "900" },
+          headerTitleStyle: { fontWeight: '600', fontSize: 17 },
           contentStyle: { backgroundColor: colors.background },
         }}
       >

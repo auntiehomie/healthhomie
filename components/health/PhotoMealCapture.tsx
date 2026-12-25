@@ -8,6 +8,7 @@ import { parsePhotoMeal } from '@/lib/domain/photoMeal';
 import { useTheme } from '@/lib/theme/ThemeContext';
 import type { FoodItem } from '@/types/healthhomie';
 
+import { radius, spacing } from '@/lib/theme/tokens';
 export function PhotoMealCapture({ onFound, autoOpen = false }: { onFound: (food: FoodItem) => void; autoOpen?: boolean }) {
   const camera = useRef<CameraView>(null);
   const busyRef = useRef(false);
@@ -21,7 +22,7 @@ export function PhotoMealCapture({ onFound, autoOpen = false }: { onFound: (food
   const [error, setError] = useState('');
   const [foods, setFoods] = useState<FoodItem[]>([]);
   const { colors } = useTheme();
-  const button = { backgroundColor: colors.primary, borderRadius: 12, padding: 12 };
+  const button = { backgroundColor: colors.primary, borderRadius: radius.md, padding: spacing.md };
   async function estimate() {
     if (busyRef.current || !ready) return;
     busyRef.current = true; setBusy(true); setError('');
@@ -45,7 +46,7 @@ export function PhotoMealCapture({ onFound, autoOpen = false }: { onFound: (food
     } catch (err) { setError(err instanceof Error ? err.message : 'Photo analysis failed.'); }
     finally { busyRef.current = false; setBusy(false); }
   }
-  return <View style={{ gap: 12 }}>
+  return <View style={{ gap: spacing.md }}>
     <Text style={{ color: colors.text }}>Photo meal estimates</Text>
     <Text style={{ color: colors.textMuted }}>Taking a photo sends it to our existing Anthropic AI service for analysis. Photos are not saved to your journal. Estimates can be wrong: edit names/macros below, then review the portion and confirm each item.</Text>
     {!opened && <Pressable style={button} onPress={async () => {
@@ -54,14 +55,14 @@ export function PhotoMealCapture({ onFound, autoOpen = false }: { onFound: (food
       else setError('Camera permission denied. Enable it in device settings.');
     }}><Text style={{ color: colors.onPrimary }}>Open meal camera</Text></Pressable>}
     {opened && <>
-      <View style={{ height: 280, overflow: 'hidden', borderRadius: 16 }}><CameraView ref={camera} style={{ flex: 1 }} facing="back" onCameraReady={() => setReady(true)} onMountError={() => { setOpened(false); setReady(false); setError('Camera unavailable. Check permissions.'); }} /></View>
+      <View style={{ height: 280, overflow: 'hidden', borderRadius: radius.lg }}><CameraView ref={camera} style={{ flex: 1 }} facing="back" onCameraReady={() => setReady(true)} onMountError={() => { setOpened(false); setReady(false); setError('Camera unavailable. Check permissions.'); }} /></View>
       <Pressable style={button} disabled={busy || !ready} onPress={() => void estimate()}><Text style={{ color: colors.onPrimary }}>{busy ? 'Estimating…' : 'Snap and estimate'}</Text></Pressable>
       <Pressable disabled={busy} onPress={() => { setOpened(false); setReady(false); }}><Text style={{ color: colors.text }}>Close camera</Text></Pressable>
     </>}
     {!!error && <Text accessibilityRole="alert" style={{ color: colors.danger }}>{error}</Text>}
-    {foods.map(food => <View key={food.id} style={{ gap: 6 }}>
-      <TextInput accessibilityLabel="Estimated food name" value={food.name} style={{ color: colors.text, borderWidth: 1, borderColor: colors.border, padding: 8 }} onChangeText={name => setFoods(current => current.map(f => f.id === food.id ? { ...f, name } : f))} />
-      {(['calories', 'proteinG', 'carbsG', 'fatG'] as const).map(key => <View key={key} style={{ flexDirection: 'row', gap: 8 }}>
+    {foods.map(food => <View key={food.id} style={{ gap: spacing.sm }}>
+      <TextInput accessibilityLabel="Estimated food name" value={food.name} style={{ color: colors.text, borderWidth: 1, borderColor: colors.border, padding: spacing.sm }} onChangeText={name => setFoods(current => current.map(f => f.id === food.id ? { ...f, name } : f))} />
+      {(['calories', 'proteinG', 'carbsG', 'fatG'] as const).map(key => <View key={key} style={{ flexDirection: 'row', gap: spacing.sm }}>
         <Text style={{ color: colors.text }}>{key}</Text>
         <TextInput accessibilityLabel={`Estimated ${key}`} keyboardType="decimal-pad" value={String(food[key])} style={{ color: colors.text, borderWidth: 1, borderColor: colors.border, minWidth: 80 }} onChangeText={text => setFoods(current => current.map(f => f.id === food.id ? { ...f, [key]: text === '' ? NaN : Number(text) } : f))} />
       </View>)}

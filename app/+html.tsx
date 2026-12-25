@@ -24,12 +24,12 @@ export default function Root({ children }: { children: ReactNode }) {
         <meta
           name="theme-color"
           media="(prefers-color-scheme: light)"
-          content="#2563eb"
+          content="#f6f5f2"
         />
         <meta
           name="theme-color"
           media="(prefers-color-scheme: dark)"
-          content="#3b82f6"
+          content="#161615"
         />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <meta name="mobile-web-app-capable" content="yes" />
@@ -90,10 +90,10 @@ export default function Root({ children }: { children: ReactNode }) {
 
 const responsiveBackground = `
 body {
-  background-color: #f8fafc;
+  background-color: #f6f5f2;
 }
 @media (prefers-color-scheme: dark) {
   body {
-    background-color: #020617;
+    background-color: #161615;
   }
 }`;

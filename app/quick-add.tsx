@@ -13,6 +13,7 @@ import { typography } from '@/lib/theme/typography';
 import { hapticSuccess } from '@/lib/utils/haptics';
 import type { FoodItem } from '@/types/healthhomie';
 
+import { spacing } from '@/lib/theme/tokens';
 export default function QuickAddScreen() {
   const { colors } = useTheme();
   const styles = createStyles(colors);
@@ -95,10 +96,10 @@ export default function QuickAddScreen() {
 const createStyles = (colors: ThemeColors) =>
   StyleSheet.create({
     fill: { flex: 1 },
-    container: { padding: 20, gap: 14, backgroundColor: colors.background },
+    container: { padding: spacing.xl, gap: spacing.lg, backgroundColor: colors.background },
     title: { ...typography.display2, color: colors.text },
     subtitle: { ...typography.bodyMedium, color: colors.textMuted },
-    loadingIndicator: { marginTop: 20 },
+    loadingIndicator: { marginTop: spacing.xl },
     empty: { color: colors.textMuted, fontStyle: 'italic' },
-    label: { color: colors.text, fontWeight: '800', marginTop: 4 },
+    label: { color: colors.text, fontWeight: '600', marginTop: spacing.xs },
   });
