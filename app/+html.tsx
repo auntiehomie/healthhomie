@@ -23,7 +23,7 @@ export default function Root({ children }: { children: ReactNode }) {
         />
         <meta name="color-scheme" content="light dark" />
 
-        <title>Howdy Morning</title>
+        <title>Howdy Morning: food journal and energy planner</title>
 
         {/* PWA: installable app metadata + update-detecting service worker (registered in components/UpdateBanner.tsx) */}
         <link rel="manifest" href="/manifest.webmanifest" />
@@ -46,13 +46,13 @@ export default function Root({ children }: { children: ReactNode }) {
         {/* Open Graph / social embed — makes links shared to Discord, iMessage, Slack, Twitter etc. show a preview card */}
         <meta
           property="og:title"
-          content="Howdy Morning — Your daily food &amp; health loop"
+          content="Howdy Morning: food journal and energy planner"
         />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="675" />
         <meta
           property="og:description"
-          content="The morning routine that checks you — log meals, scan barcodes, track your energy, and build habits that actually stick. howdymornin.io"
+          content="Your food journal, your sleep and readiness from Oura or Fitbit, and your plan for the day, in one place. Log meals by search, barcode or photo."
         />
         <meta
           property="og:image"
@@ -64,11 +64,11 @@ export default function Root({ children }: { children: ReactNode }) {
         <meta name="twitter:card" content="summary_large_image" />
         <meta
           name="twitter:title"
-          content="Howdy Morning — Your daily food &amp; health loop"
+          content="Howdy Morning: food journal and energy planner"
         />
         <meta
           name="twitter:description"
-          content="The morning routine that checks you — log meals, scan barcodes, track your energy, and build habits that actually stick. howdymornin.io"
+          content="Your food journal, your sleep and readiness from Oura or Fitbit, and your plan for the day, in one place. Log meals by search, barcode or photo."
         />
         <meta
           name="twitter:image"
@@ -76,7 +76,7 @@ export default function Root({ children }: { children: ReactNode }) {
         />
         <meta
           name="description"
-          content="The morning routine that checks you — log meals, scan barcodes, track your energy, and build habits that actually stick. howdymornin.io"
+          content="Your food journal, your sleep and readiness from Oura or Fitbit, and your plan for the day, in one place. Log meals by search, barcode or photo."
         />
 
         {/*

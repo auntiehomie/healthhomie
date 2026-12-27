@@ -18,6 +18,8 @@ jest.mock("../lib/theme/ThemeContext", () => ({
 
 const root = join(__dirname, "..");
 const read = (path: string) => readFileSync(join(root, path), "utf8");
+/** Plain HTML pages in public/, served without signing in. */
+const STATIC_PAGES = ["about", "oura-food-journal", "fitbit-food-journal"];
 
 test("sign-in explains the product and links to the public page", () => {
   expect(renderToStaticMarkup(React.createElement(ProductIntro))).toContain(
@@ -31,17 +33,52 @@ test("sign-in explains the product and links to the public page", () => {
 test("links on the public page and in the sitemap lead to pages signed-out visitors can open", () => {
   const layout = read("app/_layout.tsx");
   const publicRoutes = /const publicRoutes = \[([^\]]+)\]/.exec(layout)![1];
-  const links = [
-    ...read("public/about.html").matchAll(/<a [^>]*href="\/([^"]+)"/g),
-  ].map((match) => match[1]);
+  const links = STATIC_PAGES.flatMap((page) => [
+    ...read(`public/${page}.html`).matchAll(/<a [^>]*href="\/([^"]+)"/g),
+  ]).map((match) => match[1]);
   const listed = [
     ...read("public/sitemap.xml").matchAll(
       /<loc>https:\/\/howdymornin\.io\/([^<]+)</g,
     ),
   ].map((match) => match[1]);
   expect(links.length).toBeGreaterThan(4);
-  for (const path of [...links, ...listed].filter((path) => path !== "about")) {
+  for (const path of [...links, ...listed].filter(
+    (path) => !STATIC_PAGES.includes(path),
+  )) {
     expect(existsSync(join(root, "app", `${path}.tsx`))).toBe(true);
     expect(publicRoutes).toContain(`"${path.split("/")[0]}"`);
   }
+});
+
+test("each guide page has its own address, title and description, and is in the sitemap", () => {
+  const sitemap = read("public/sitemap.xml");
+  for (const page of STATIC_PAGES) {
+    const html = read(`public/${page}.html`);
+    expect(html).toContain(
+      `<link rel="canonical" href="https://howdymornin.io/${page}" />`,
+    );
+    expect(html).toMatch(/<title>[^<]+<\/title>/);
+    expect(html).toMatch(/<meta name="description" content="[^"]+" \/>/);
+    expect(sitemap).toContain(`<loc>https://howdymornin.io/${page}</loc>`);
+  }
+  const about = read("public/about.html");
+  expect(about).toContain('href="/oura-food-journal"');
+  expect(about).toContain('href="/fitbit-food-journal"');
+});
+
+test("the public page describes the app to search engines, and app pages say what it is", () => {
+  const about = read("public/about.html");
+  const ld = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(
+    about,
+  );
+  expect(ld).not.toBeNull();
+  const data = JSON.parse(ld![1]);
+  expect(data["@type"]).toBe("WebApplication");
+  expect(data).not.toHaveProperty("offers");
+  expect(data).not.toHaveProperty("aggregateRating");
+  const shell = read("app/+html.tsx");
+  expect(shell).toContain(
+    "<title>Howdy Morning: food journal and energy planner</title>",
+  );
+  expect(shell).toContain("Oura or Fitbit");
 });

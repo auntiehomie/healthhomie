@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Food journal and day planner for Oura Ring | Howdy Morning</title>
+    <meta name="description" content="Howdy Morning puts your Oura readiness and sleep scores next to your food journal, and suggests when to do your hardest work today based on your readiness." />
+    <link rel="canonical" href="https://howdymornin.io/oura-food-journal" />
+    <link rel="icon" href="/pwa-icon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Howdy Morning" />
+    <meta property="og:url" content="https://howdymornin.io/oura-food-journal" />
+    <meta property="og:title" content="A food journal that knows your Oura readiness" />
+    <meta property="og:description" content="Your Oura readiness and sleep next to what you ate, with a plan for the day." />
+    <meta property="og:image" content="https://howdymornin.io/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <style>
+      :root { --bg: #f6f5f2; --surface: #fff; --border: #e4e1da; --text: #2b2a27; --muted: #6f6b63; --accent: #44516c; --on-accent: #fff; }
+      @media (prefers-color-scheme: dark) {
+        :root { --bg: #161615; --surface: #1f1f1d; --border: #33322f; --text: #ebe9e4; --muted: #a8a49b; --accent: #c4cde0; --on-accent: #161615; }
+      }
+      * { box-sizing: border-box; margin: 0; }
+      body { background: var(--bg); color: var(--text); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+      a { color: var(--accent); }
+      a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+      .wrap { max-width: 900px; margin: 0 auto; padding: 0 20px; }
+      header .wrap { display: flex; align-items: center; justify-content: space-between; padding-top: 16px; padding-bottom: 16px; }
+      header strong { font-size: 18px; }
+      header a { display: inline-block; padding: 10px 0; }
+      .hero { padding: 48px 0 56px; }
+      h1 { font-size: clamp(34px, 7vw, 54px); line-height: 1.1; letter-spacing: -0.02em; font-weight: 650; max-width: 14em; text-wrap: balance; }
+      .lead { color: var(--muted); font-size: 20px; margin: 18px 0 28px; max-width: 34em; }
+      .button { display: inline-block; background: var(--accent); color: var(--on-accent); border-radius: 14px; padding: 14px 24px; font-weight: 600; text-decoration: none; }
+      section { padding: 40px 0; border-top: 1px solid var(--border); }
+      h2 { font-size: 26px; line-height: 1.25; font-weight: 650; margin-bottom: 20px; }
+      h3 { font-size: 18px; font-weight: 650; margin-bottom: 4px; }
+      .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); list-style: none; padding: 0; }
+      .grid li { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px; }
+      .grid p, dd, .note { color: var(--muted); }
+      dt { font-weight: 650; }
+      dd { margin: 4px 0 20px; }
+      footer { border-top: 1px solid var(--border); padding: 28px 0 48px; color: var(--muted); font-size: 15px; }
+      footer a { display: inline-block; padding: 8px 16px 8px 0; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap"><strong><a href="/about" style="color:inherit;text-decoration:none">Howdy Morning ☀️</a></strong><a href="/login">Sign in</a></div>
+    </header>
+    <main class="wrap">
+      <div class="hero">
+        <h1>Your Oura readiness, next to what you ate and what you plan to do.</h1>
+        <p class="lead">The Oura app tells you how ready you are. Howdy Morning puts that score beside your food journal and your morning check-in, and turns it into a suggested shape for your day.</p>
+        <a class="button" href="/register">Create your account</a>
+      </div>
+      <section aria-labelledby="what">
+        <h2 id="what">What Howdy Morning does with your Oura data</h2>
+        <ul class="grid">
+          <li><h3>Readiness and sleep at a glance</h3><p>Your readiness and sleep scores from Oura show on the home screen, in the same app as your food journal and goals.</p></li>
+          <li><h3>An energy map for the day</h3><p>Your readiness, mood and water so far shape an estimate of your energy in blocks from 6am to 8pm.</p></li>
+          <li><h3>When to do the hard thing</h3><p>On a high-readiness day it suggests your best block for deep work. On a lower one it suggests lighter work, a walk and more rest.</p></li>
+          <li><h3>Patterns over time</h3><p>Once there are enough days on both sides, it points out differences, like your readiness on days you finished your morning routine versus days you didn't.</p></li>
+        </ul>
+      </section>
+      <section aria-labelledby="how">
+        <h2 id="how">How connecting works</h2>
+        <p>Create an account, open Settings and choose Connect Oura. You sign in on Oura's own page and approve access. Howdy Morning keeps the connection on its server for your account, never on your phone. The <a href="/legal/privacy">privacy policy</a> explains what is stored and how to delete it.</p>
+      </section>
+      <section aria-labelledby="questions">
+        <h2 id="questions">Questions</h2>
+        <dl>
+          <dt>Do I need an Oura ring to use Howdy Morning?</dt>
+          <dd>No. The food journal, goals, notes and morning check-in work without one. Oura adds the readiness and sleep scores and the energy plan.</dd>
+          <dt>Does it replace the Oura app?</dt>
+          <dd>No. Oura still measures and scores your sleep and readiness. Howdy Morning uses those scores next to your food and your plan.</dd>
+          <dt>Is this medical advice?</dt>
+          <dd>No. Howdy Morning helps you keep track and plan your day. It does not diagnose or treat anything. The <a href="/legal/privacy">privacy policy</a> explains what is stored and how to delete it.</dd>
+        </dl>
+        <a class="button" href="/register">Create your account</a>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap"><a href="/about">About Howdy Morning</a><a href="/oura-food-journal">With Oura</a><a href="/fitbit-food-journal">With Fitbit</a><a href="/support">Support</a><a href="/legal/privacy">Privacy</a><a href="/legal/terms">Terms</a></div>
+    </footer>
+  </body>
+</html>
