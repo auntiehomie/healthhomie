@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "dependencies": {
     "@anthropic-ai/sdk": "^0.112.3",
-    "@clerk/backend": "^3.22.0",
+    "@clerk/backend": "^3.41.0",
     "@clerk/react": "^6.18.3",
     "@kingstinct/react-native-healthkit": "^14.0.2",
     "@neondatabase/serverless": "^1.1.0",
