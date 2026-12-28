@@ -7,7 +7,7 @@
     "@clerk/backend": "^3.22.0",
     "@clerk/react": "^6.18.3",
     "@kingstinct/react-native-healthkit": "^14.0.2",
-    "@neondatabase/serverless": "^1.1.0",
+    "@neondatabase/serverless": "^1.2.2",
     "@react-native-async-storage/async-storage": "2.2.0",
     "@react-navigation/drawer": "^7.13.2",
     "@sentry/react-native": "~8.28.1",
