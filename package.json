@@ -4,10 +4,10 @@
   "version": "1.0.0",
   "dependencies": {
     "@anthropic-ai/sdk": "^0.112.3",
-    "@clerk/backend": "^3.22.0",
-    "@clerk/react": "^6.18.3",
+    "@clerk/backend": "^3.41.0",
+    "@clerk/react": "^6.22.4",
     "@kingstinct/react-native-healthkit": "^14.0.2",
-    "@neondatabase/serverless": "^1.1.0",
+    "@neondatabase/serverless": "^1.2.2",
     "@react-native-async-storage/async-storage": "2.2.0",
     "@react-navigation/drawer": "^7.13.2",
     "@sentry/react-native": "~8.28.1",
@@ -57,7 +57,7 @@
     "eslint-config-expo": "~58.0.4",
     "husky": "^9.1.7",
     "jest": "^30.5.2",
-    "lint-staged": "^17.7.0",
+    "lint-staged": "^17.7.1",
     "prettier": "^3.10.3",
     "ts-jest": "^29.4.15",
     "typescript": "~6.0.3"
