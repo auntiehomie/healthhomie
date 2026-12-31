@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Photo food journal: log a meal from a picture | Howdy Morning</title>
+    <meta name="description" content="Take a picture of your plate and get a first guess at the foods, calories and macros. You check and change each item before it goes in your journal." />
+    <link rel="canonical" href="https://howdymornin.io/photo-food-journal" />
+    <link rel="icon" href="/pwa-icon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Howdy Morning" />
+    <meta property="og:url" content="https://howdymornin.io/photo-food-journal" />
+    <meta property="og:title" content="Log a meal from a picture, and check it before you save" />
+    <meta property="og:description" content="A photo food journal that shows you its guess and lets you fix it." />
+    <meta property="og:image" content="https://howdymornin.io/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <style>
+      :root { --bg: #f6f5f2; --surface: #fff; --border: #e4e1da; --text: #2b2a27; --muted: #6f6b63; --accent: #44516c; --on-accent: #fff; }
+      @media (prefers-color-scheme: dark) {
+        :root { --bg: #161615; --surface: #1f1f1d; --border: #33322f; --text: #ebe9e4; --muted: #a8a49b; --accent: #c4cde0; --on-accent: #161615; }
+      }
+      * { box-sizing: border-box; margin: 0; }
+      body { background: var(--bg); color: var(--text); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+      a { color: var(--accent); }
+      a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+      .wrap { max-width: 900px; margin: 0 auto; padding: 0 20px; }
+      header .wrap { display: flex; align-items: center; justify-content: space-between; padding-top: 16px; padding-bottom: 16px; }
+      header strong { font-size: 18px; }
+      header a { display: inline-block; padding: 10px 0; }
+      .hero { padding: 48px 0 56px; }
+      h1 { font-size: clamp(34px, 7vw, 54px); line-height: 1.1; letter-spacing: -0.02em; font-weight: 650; max-width: 14em; text-wrap: balance; }
+      .lead { color: var(--muted); font-size: 20px; margin: 18px 0 28px; max-width: 34em; }
+      .button { display: inline-block; background: var(--accent); color: var(--on-accent); border-radius: 14px; padding: 14px 24px; font-weight: 600; text-decoration: none; }
+      section { padding: 40px 0; border-top: 1px solid var(--border); }
+      h2 { font-size: 26px; line-height: 1.25; font-weight: 650; margin-bottom: 20px; }
+      h3 { font-size: 18px; font-weight: 650; margin-bottom: 4px; }
+      .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); list-style: none; padding: 0; }
+      .grid li { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px; }
+      .grid p, dd, .note { color: var(--muted); }
+      dt { font-weight: 650; }
+      dd { margin: 4px 0 20px; }
+      footer { border-top: 1px solid var(--border); padding: 28px 0 48px; color: var(--muted); font-size: 15px; }
+      footer a { display: inline-block; padding: 8px 16px 8px 0; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap"><strong><a href="/about" style="color:inherit;text-decoration:none">Howdy Morning ☀️</a></strong><a href="/login">Sign in</a></div>
+    </header>
+    <main class="wrap">
+      <div class="hero">
+        <h1>Log a meal from a picture, and check it before you save.</h1>
+        <p class="lead">Take a photo of your plate. Howdy Morning names the foods it can see and guesses the calories, protein, carbs and fat. Nothing goes in your journal until you have looked it over.</p>
+        <a class="button" href="/register">Create your account</a>
+      </div>
+      <section aria-labelledby="how">
+        <h2 id="how">How it works</h2>
+        <ol class="grid">
+          <li><h3>1. Take the photo</h3><p>Open the meal camera in your journal and take a picture of what is on the plate.</p></li>
+          <li><h3>2. See the guess</h3><p>Each food it can see becomes its own item, with estimated calories and macros.</p></li>
+          <li><h3>3. Fix what is off</h3><p>Change a name or a number, or remove an item that is not there.</p></li>
+          <li><h3>4. Log it</h3><p>Review the portion and add each item to the day. Your totals update.</p></li>
+        </ol>
+      </section>
+      <section aria-labelledby="accuracy">
+        <h2 id="accuracy">How far to trust a photo</h2>
+        <p>A photo is a starting point. It can't show the oil in the pan, what is under the sauce or the exact size of a portion, so a guess can be well off. For packaged food, scan the barcode instead. For something you eat often, search for the food or save a recipe.</p>
+      </section>
+      <section aria-labelledby="questions">
+        <h2 id="questions">Questions</h2>
+        <dl>
+          <dt>Who sees my photo?</dt>
+          <dd>The photo is sent to Anthropic, the AI service that makes the estimate, when you press “Snap and estimate”. Howdy Morning does not save it in your journal. The <a href="/legal/privacy">privacy policy</a> explains what is stored and how to delete it.</dd>
+          <dt>Can it tell me if a meal is safe for my allergy?</dt>
+          <dd>No. It can't see ingredients, so never use it to check for allergens.</dd>
+          <dt>Do I need to install anything?</dt>
+          <dd>No. It runs in your browser, on a phone or a computer with a camera. You can add it to your home screen like an app.</dd>
+          <dt>Is this medical advice?</dt>
+          <dd>No. Howdy Morning helps you keep track and plan your day. It does not diagnose or treat anything.</dd>
+        </dl>
+        <a class="button" href="/register">Create your account</a>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap"><a href="/about">About Howdy Morning</a><a href="/oura-food-journal">With Oura</a><a href="/fitbit-food-journal">With Fitbit</a><a href="/photo-food-journal">Photo journal</a><a href="/support">Support</a><a href="/legal/privacy">Privacy</a><a href="/legal/terms">Terms</a></div>
+    </footer>
+  </body>
+</html>

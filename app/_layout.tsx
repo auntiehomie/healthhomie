@@ -168,24 +168,55 @@ function AppShell() {
           headerStyle: { backgroundColor: colors.background },
           headerShadowVisible: false,
           headerTintColor: colors.text,
-          headerTitleStyle: { fontWeight: '600', fontSize: 17 },
+          headerTitleStyle: { fontWeight: "600", fontSize: 17 },
           contentStyle: { backgroundColor: colors.background },
         }}
       >
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="onboarding" options={{ headerShown: false }} />
+        {/* Without a title, the header shows the file name, such as "register". */}
         <Stack.Screen
-          name="recipe-editor"
-          options={{ headerTitle: "Recipe" }}
+          name="onboarding"
+          options={{ title: "Get started", headerShown: false }}
         />
+        <Stack.Screen
+          name="login"
+          options={{ title: "Sign in", headerShown: false }}
+        />
+        <Stack.Screen
+          name="forgot-password"
+          options={{ title: "Forgot password", headerShown: false }}
+        />
+        <Stack.Screen
+          name="reset-password"
+          options={{ title: "Reset password", headerShown: false }}
+        />
+        <Stack.Screen
+          name="register"
+          options={{ title: "Create your account" }}
+        />
+        <Stack.Screen name="support" options={{ title: "Support" }} />
+        <Stack.Screen
+          name="legal/privacy"
+          options={{ title: "Privacy policy" }}
+        />
+        <Stack.Screen
+          name="legal/terms"
+          options={{ title: "Terms of service" }}
+        />
+        <Stack.Screen name="survey" options={{ title: "Quick survey" }} />
+        <Stack.Screen name="oura/connected" options={{ title: "Oura" }} />
+        <Stack.Screen name="fitbit/connected" options={{ title: "Fitbit" }} />
+        <Stack.Screen
+          name="b2b-wellness"
+          options={{ title: "Corporate wellness" }}
+        />
+        <Stack.Screen name="now" options={{ title: "Now" }} />
+        <Stack.Screen name="recipe-editor" options={{ title: "Recipe" }} />
         <Stack.Screen
           name="restaurant-results"
-          options={{ headerTitle: "Restaurants" }}
+          options={{ title: "Restaurants" }}
         />
-        <Stack.Screen name="quick-add" options={{ headerTitle: "Quick Add" }} />
-        <Stack.Screen name="login" options={{ headerShown: false }} />
-        <Stack.Screen name="forgot-password" options={{ headerShown: false }} />
-        <Stack.Screen name="reset-password" options={{ headerShown: false }} />
+        <Stack.Screen name="quick-add" options={{ title: "Quick add" }} />
         <Stack.Screen name="+not-found" />
       </Stack>
       <UpdateBanner />

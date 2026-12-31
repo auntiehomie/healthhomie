@@ -1,5 +1,12 @@
 import { useMemo, useState } from "react";
-import { ScrollView, StyleSheet, Text, TextInput } from "react-native";
+import {
+  Linking,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
+} from "react-native";
 import { router } from "expo-router";
 import { ProductIntro } from "@/components/auth/ProductIntro";
 import { PressableFeedback as Pressable } from "@/components/ui/PressableFeedback";
@@ -8,7 +15,11 @@ import { useTheme } from "@/lib/theme/ThemeContext";
 import type { ThemeColors } from "@/lib/theme/tokens";
 import { typography } from "@/lib/theme/typography";
 
-import { radius, spacing } from '@/lib/theme/tokens';
+import { radius, spacing } from "@/lib/theme/tokens";
+/** This form needs an invite code, so someone who arrives without one gets a way to ask. */
+const INVITE_REQUEST_URL =
+  "mailto:thehomiehelps@gmail.com?subject=Howdy%20Morning%20invite&body=Hi%2C%20I%20would%20like%20an%20invite%20to%20try%20Howdy%20Morning.";
+
 export default function LoginScreen({
   initialMode = "login",
 }: {
@@ -70,14 +81,27 @@ export default function LoginScreen({
         style={styles.input}
       />
       {mode === "register" && (
-        <TextInput
-          placeholder="Invite code"
-          placeholderTextColor={colors.textMuted}
-          autoCapitalize="characters"
-          value={inviteCode}
-          onChangeText={setInviteCode}
-          style={styles.input}
-        />
+        <View>
+          <TextInput
+            placeholder="Invite code"
+            placeholderTextColor={colors.textMuted}
+            autoCapitalize="characters"
+            value={inviteCode}
+            onChangeText={setInviteCode}
+            style={styles.input}
+          />
+          <Text style={styles.inviteNote}>
+            Howdy Morning is invite-only for now. No code yet?
+          </Text>
+          <Pressable
+            accessibilityRole="link"
+            onPress={() => void Linking.openURL(INVITE_REQUEST_URL)}
+          >
+            <Text style={styles.inviteLink}>
+              Ask for one: thehomiehelps@gmail.com
+            </Text>
+          </Pressable>
+        </View>
       )}
       {error && <Text style={styles.error}>{error}</Text>}
 
@@ -140,6 +164,18 @@ const createStyles = (colors: ThemeColors) =>
       fontSize: 16,
       color: colors.text,
     },
+    inviteNote: {
+      ...typography.bodyMedium,
+      color: colors.textMuted,
+      textAlign: "center",
+      marginTop: spacing.md,
+    },
+    inviteLink: {
+      color: colors.primary,
+      fontWeight: "600",
+      textAlign: "center",
+      paddingVertical: spacing.sm,
+    },
     error: { color: colors.danger, fontWeight: "600", textAlign: "center" },
     button: {
       backgroundColor: colors.primary,
@@ -149,10 +185,10 @@ const createStyles = (colors: ThemeColors) =>
       marginTop: spacing.sm,
     },
     buttonDisabled: { opacity: 0.6 },
-    buttonText: { color: colors.onPrimary, fontWeight: '600', fontSize: 16 },
+    buttonText: { color: colors.onPrimary, fontWeight: "600", fontSize: 16 },
     switchText: {
       color: colors.primary,
-      fontWeight: '600',
+      fontWeight: "600",
       textAlign: "center",
       marginTop: spacing.md,
     },

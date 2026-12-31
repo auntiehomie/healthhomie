@@ -1,5 +1,5 @@
 import { expect, jest, test } from "@jest/globals";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import React from "react";
 import { ABOUT_URL, ProductIntro } from "../components/auth/ProductIntro";
@@ -19,7 +19,12 @@ jest.mock("../lib/theme/ThemeContext", () => ({
 const root = join(__dirname, "..");
 const read = (path: string) => readFileSync(join(root, path), "utf8");
 /** Plain HTML pages in public/, served without signing in. */
-const STATIC_PAGES = ["about", "oura-food-journal", "fitbit-food-journal"];
+const STATIC_PAGES = [
+  "about",
+  "oura-food-journal",
+  "fitbit-food-journal",
+  "photo-food-journal",
+];
 
 test("sign-in explains the product and links to the public page", () => {
   expect(renderToStaticMarkup(React.createElement(ProductIntro))).toContain(
@@ -64,6 +69,7 @@ test("each guide page has its own address, title and description, and is in the 
   const about = read("public/about.html");
   expect(about).toContain('href="/oura-food-journal"');
   expect(about).toContain('href="/fitbit-food-journal"');
+  expect(about).toContain('href="/photo-food-journal"');
 });
 
 test("the public page describes the app to search engines, and app pages say what it is", () => {
@@ -81,4 +87,23 @@ test("the public page describes the app to search engines, and app pages say wha
     "<title>Howdy Morning: food journal and energy planner</title>",
   );
   expect(shell).toContain("Oura or Fitbit");
+});
+
+test("every screen with a header has a readable title, not its file name", () => {
+  const layout = read("app/_layout.tsx");
+  const screens = readdirSync(join(root, "app"), { recursive: true })
+    .map(String)
+    .filter((file) => file.endsWith(".tsx"))
+    .map((file) => file.replace(/(\.web)?\.tsx$/, ""))
+    .filter((name) => !/^\(tabs\)|^[_+]|\/_/.test(name));
+  expect(screens).toContain("legal/privacy");
+  for (const name of screens) {
+    const entry = new RegExp(
+      `<Stack\\.Screen\\s+name="${name}"\\s+options=\\{\\{([^}]*)\\}\\}`,
+    ).exec(layout);
+    expect([name, entry?.[1]]).toEqual([
+      name,
+      expect.stringMatching(/\btitle: "/),
+    ]);
+  }
 });
