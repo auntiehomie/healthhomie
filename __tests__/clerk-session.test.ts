@@ -29,7 +29,9 @@ beforeEach(() => {
     createClerkClient as unknown as jest.Mock<(...args: any[]) => any>
   ).mockReturnValue({ authenticateRequest, users: { getUser } });
   (getSql as unknown as jest.Mock<(...args: any[]) => any>).mockReturnValue(
-    sql,
+    Object.assign(sql, {
+      query: jest.fn<() => Promise<any>>().mockResolvedValue([]),
+    }),
   );
   authenticateRequest.mockResolvedValue({
     toAuth: () => ({ userId: "clerk-123" }),

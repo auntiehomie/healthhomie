@@ -1,3 +1,10 @@
+import { AI_USAGE_TABLE } from "./aiUsage";
+
+export const CLERK_COLUMN_STATEMENTS = [
+  `ALTER TABLE users ADD COLUMN IF NOT EXISTS "clerkUserId" TEXT;`,
+  `CREATE UNIQUE INDEX IF NOT EXISTS users_clerk_id_idx ON users("clerkUserId");`,
+];
+
 export const schemaStatements = [
   `CREATE TABLE IF NOT EXISTS users (
     id TEXT PRIMARY KEY,
@@ -6,8 +13,7 @@ export const schemaStatements = [
     "isOwner" BOOLEAN NOT NULL DEFAULT FALSE,
     "createdAt" TEXT NOT NULL
   );`,
-  `ALTER TABLE users ADD COLUMN IF NOT EXISTS "clerkUserId" TEXT;`,
-  `CREATE UNIQUE INDEX IF NOT EXISTS users_clerk_id_idx ON users("clerkUserId");`,
+  ...CLERK_COLUMN_STATEMENTS,
   // Added after users already existed in production - see the activityScore comment below for why this needs its own statement.
   `ALTER TABLE users ADD COLUMN IF NOT EXISTS "isOwner" BOOLEAN NOT NULL DEFAULT FALSE;`,
   `CREATE TABLE IF NOT EXISTS food_items (
@@ -136,6 +142,7 @@ export const schemaStatements = [
     "createdAt" TEXT NOT NULL,
     PRIMARY KEY ("userId", date)
   );`,
+  AI_USAGE_TABLE,
   `CREATE TABLE IF NOT EXISTS recipes (
     id TEXT PRIMARY KEY,
     "userId" TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
