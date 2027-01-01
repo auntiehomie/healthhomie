@@ -10,21 +10,19 @@ Native Expo builds retain the legacy login for now. After an account is linked t
 
 1. Create a dedicated HealthHomie / Howdy Morning application at https://dashboard.clerk.com/. Start on the free plan; do not buy a plan or reuse a different project's production instance.
 2. Enable email sign-up with email verification and passwords, including password recovery. Enable Google and any other desired social connections (Apple and others may require their own developer credentials). Enable account linking only using verified emails. Set Home URL and redirect allowlist to the actual production domain. Use production keys and complete Clerk's domain/DNS setup for production.
-3. Before deploying code that reads `clerkUserId`, run these additive statements in the existing Neon database (also included in the repository schema migration):
-
-   ```sql
-   ALTER TABLE users ADD COLUMN IF NOT EXISTS "clerkUserId" TEXT;
-   CREATE UNIQUE INDEX IF NOT EXISTS users_clerk_id_idx ON users("clerkUserId");
-   ```
-
+3. The `clerkUserId` column and its index are added automatically at the first Clerk sign-in (and by `/api/admin/migrate`). No manual SQL is needed.
 4. Add to the HealthHomie Vercel project and local development environment:
    - `EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY`: Clerk publishable key (safe to expose).
    - `CLERK_SECRET_KEY`: Clerk server secret, never prefixed with `EXPO_PUBLIC_`.
-   - `APP_ORIGIN`: canonical origin such as `https://howdymornin.io`, without a trailing slash. For preview testing use that preview's origin and the corresponding allowed Clerk redirect. The server restricts token authorized parties to this exact origin.
+   - `APP_ORIGIN`: `https://www.howdymornin.io`, without a trailing slash. Use the www address: the bare domain redirects to it, so sessions come from www. For preview testing use that preview's origin and the corresponding allowed Clerk redirect. The server restricts token authorized parties to this exact origin.
    - Keep `AUTH_JWT_SECRET` and `DATABASE_URL` / `POSTGRES_URL`.
 5. Redeploy because Expo inlines public environment variables at build time. Test with a fresh browser and an existing account.
 
 As of the 2026-10-04 investigation, the project's Vercel environment names included `RESEND_API_KEY`, but no Clerk keys, `APP_ORIGIN`, or `RESEND_FROM_EMAIL`. The supplied screenshot showed a Resend test-recipient restriction. Live email/social recovery cannot be verified until the above setup is complete.
+
+## AI cost limits
+
+Anyone can register once Clerk is on, so each account has a daily allowance per AI feature (`lib/server/aiUsage.ts`). Someone can still make several accounts, so also set a monthly spend limit in the Anthropic Console.
 
 ## Recovering an existing legacy account without its password
 

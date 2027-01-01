@@ -2,7 +2,7 @@
 
 # healthhomie Privacy Policy
 
-Effective date: 2026-07-05
+Effective date: 2027-01-01
 
 This Privacy Policy explains what information healthhomie ("healthhomie," "we," "us," "our") collects, how it is used, and the rights you have over it, including specific rights under the EU/UK General Data Protection Regulation (GDPR), the California Consumer Privacy Act as amended by the California Privacy Rights Act (CCPA/CPRA), and other applicable state privacy laws.
 
@@ -15,23 +15,35 @@ healthhomie is not a medical device and does not provide medical advice, diagnos
 ## Information we collect
 
 ### Information you provide directly
+
 - Account credentials: an email address and a password (stored only as a salted cryptographic hash, never in plain text).
 - Food journal entries, custom foods, meal logs, and serving sizes.
 - Profile information: age, sex, height, current/target weight, activity level, and goal type.
 
 ### Information from connected health services (only if you choose to connect them)
+
 - Apple HealthKit (iOS only): steps, active energy, body mass, sleep analysis, and workouts, read directly on your device through Apple's HealthKit framework. This data stays on-device; healthhomie does not currently transmit it to our servers or sync it to your account.
 - Oura Ring (via OAuth2, optional): if you connect an Oura account, we request access to daily activity, sleep, and readiness data through the Oura API. This is sensitive health data under GDPR and CCPA/CPRA, and connecting it is always an explicit, opt-in action you take in Settings. The Oura access and refresh tokens are stored server-side, associated with your account, and are never sent to or stored on your device.
 
 ### Automatically collected technical information
+
 - Standard web server/request logs (such as IP address, browser type, and timestamps) may be recorded by our hosting provider for security and reliability purposes.
 
 ### Information relayed to nutrition data providers
+
 - Food search terms and barcodes you submit are relayed to USDA FoodData Central and Open Food Facts, respectively, to return nutrition data. These requests do not include your profile, journal, or health data.
+
+### Information sent to our AI provider (only when you use an AI feature)
+
+- Meal photos, when you ask for a photo estimate. The photo is sent to Anthropic to estimate the foods and macros in it, and we do not save it on our servers.
+- Meal descriptions, and food searches together with the menu items they might match.
+- For daily suggestions: your goal, current and target weight, activity level, any goals you wrote, and your latest readiness, sleep, and activity scores. We do not include your name or email address.
+- We also count how many AI requests your account makes each day, so that we can apply a daily limit.
 
 ## How we use information
 
 We use collected information only to:
+
 - provide app functionality (dashboards, goal calculations, displaying connected health data you've authorized);
 - maintain, secure, and troubleshoot the app.
 
@@ -49,6 +61,7 @@ We do not use your health or nutrition data for advertising, profiling for marke
 
 - Oura Health, Inc. — only the data needed to complete the OAuth connection and fetch the daily metrics you've authorized. Review Oura's own privacy policy before connecting.
 - USDA FoodData Central and Open Food Facts — only the search term or barcode needed to return a result.
+- Anthropic — the meal photos, meal descriptions, food searches, and suggestion details listed above, only when you use an AI feature. Review https://www.anthropic.com/legal/privacy.
 - Apple — HealthKit reads/writes on iOS are governed by Apple's own platform rules, not by healthhomie.
 - Our hosting and database infrastructure providers (Vercel and its Postgres/Neon storage integration), for running the app, the API, and storing your account's data.
 

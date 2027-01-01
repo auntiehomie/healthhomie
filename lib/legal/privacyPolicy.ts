@@ -1,4 +1,4 @@
-export const PRIVACY_POLICY_EFFECTIVE_DATE = "2026-10-04";
+export const PRIVACY_POLICY_EFFECTIVE_DATE = "2027-01-01";
 
 export const PRIVACY_POLICY_TEXT = `# Howdy Morning Privacy Policy
 
@@ -29,6 +29,12 @@ Howdy Morning is not a medical device and does not provide medical advice, diagn
 ### Information relayed to nutrition data providers
 - Food search terms and barcodes you submit are relayed to USDA FoodData Central and Open Food Facts, respectively, to return nutrition data. These requests do not include your profile, journal, or health data.
 
+### Information sent to our AI provider (only when you use an AI feature)
+- Meal photos, when you ask for a photo estimate. The photo is sent to Anthropic to estimate the foods and macros in it, and we do not save it on our servers.
+- Meal descriptions, and food searches together with the menu items they might match.
+- For daily suggestions: your goal, current and target weight, activity level, any goals you wrote, and your latest readiness, sleep, and activity scores. We do not include your name or email address.
+- We also count how many AI requests your account makes each day, so that we can apply a daily limit.
+
 ## How we use information
 
 We use collected information only to:
@@ -49,6 +55,7 @@ We do not use your health or nutrition data for advertising, profiling for marke
 
 - Oura Health, Inc. — only the data needed to complete the OAuth connection and fetch the daily metrics you've authorized. Review Oura's own privacy policy before connecting.
 - USDA FoodData Central and Open Food Facts — only the search term or barcode needed to return a result.
+- Anthropic — the meal photos, meal descriptions, food searches, and suggestion details listed above, only when you use an AI feature. Review https://www.anthropic.com/legal/privacy.
 - Apple — HealthKit reads/writes on iOS are governed by Apple's own platform rules, not by Howdy Morning.
 - Clerk, when managed web sign-in is enabled, receives account identity and authentication/session information to provide registration, verification, recovery, and social sign-in. We do not send your health records to Clerk. Review https://clerk.com/legal/privacy before registering.
 - Our hosting and database infrastructure providers (Vercel and its Postgres/Neon storage integration), for running the app, the API, and storing your account's data.

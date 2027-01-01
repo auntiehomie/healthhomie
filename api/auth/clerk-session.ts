@@ -3,7 +3,16 @@ import { createClerkClient } from "@clerk/backend";
 import { randomUUID } from "node:crypto";
 import jwt from "jsonwebtoken";
 import { getSql } from "../../lib/server/db";
+import { CLERK_COLUMN_STATEMENTS } from "../../lib/server/schema";
 import { hashPassword } from "../../lib/server/auth";
+
+let clerkColumnReady = false;
+/** Adds the column on a database where /api/admin/migrate has not run since Clerk was introduced. */
+async function ensureClerkColumn(sql: ReturnType<typeof getSql>) {
+  if (clerkColumnReady) return;
+  for (const statement of CLERK_COLUMN_STATEMENTS) await sql.query(statement);
+  clerkColumnReady = true;
+}
 
 /** Only a server-verified Clerk identity may attach to an existing verified email. */
 export default async function handler(req: VercelRequest, res: VercelResponse) {
@@ -42,6 +51,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         .status(403)
         .json({ error: "Verify your email before continuing." });
     const sql = getSql();
+    await ensureClerkColumn(sql);
     // First use the immutable provider ID, even if the primary email has since changed.
     let rows =
       await sql`SELECT id, "isOwner" FROM users WHERE "clerkUserId" = ${identity.id}`;
@@ -57,11 +67,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       `;
     }
     if (!rows.length)
-      return res
-        .status(409)
-        .json({
-          error: "This email is linked to another account. Contact support.",
-        });
+      return res.status(409).json({
+        error: "This email is linked to another account. Contact support.",
+      });
     const user = rows[0] as { id: string; isOwner: boolean };
     // Transitional compatibility with existing synchronous API guards; no long-lived token.
     const token = jwt.sign({ sub: user.id, isOwner: user.isOwner }, jwtSecret, {
@@ -69,11 +77,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     });
     return res.status(200).json({ token });
   } catch {
-    return res
-      .status(503)
-      .json({
-        error:
-          "Unable to connect your account. Please try again or contact support.",
-      });
+    return res.status(503).json({
+      error:
+        "Unable to connect your account. Please try again or contact support.",
+    });
   }
 }

@@ -1,4 +1,4 @@
-export const TERMS_OF_SERVICE_EFFECTIVE_DATE = "2026-07-05";
+export const TERMS_OF_SERVICE_EFFECTIVE_DATE = "2027-01-01";
 
 export const TERMS_OF_SERVICE_TEXT = `# Howdy Morning Terms of Service
 
@@ -24,7 +24,7 @@ Always consult a qualified physician or registered dietitian before making chang
 
 ## Your account and connected services
 
-Using the App requires creating an account with an email address and password, gated by an invite-style signup code rather than open public registration. You are responsible for keeping your account credentials, device, passcode, and any third-party credentials used to access the App confidential, and for all activity under your account. Certain features (Apple Health, Oura) additionally require you to authenticate directly with that third party, and your use of those integrations is also governed by that third party's own terms of service.
+Using the App requires creating an account. Depending on how you sign up, that means a verified email address, a supported social account, or an invite code. You are responsible for keeping your account credentials, device, passcode, and any third-party credentials used to access the App confidential, and for all activity under your account. Certain features (Apple Health, Oura) additionally require you to authenticate directly with that third party, and your use of those integrations is also governed by that third party's own terms of service.
 
 ## Acceptable use
 
